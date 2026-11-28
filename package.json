@@ -1,0 +1,32 @@
+{
+  "name": "web-kasubi",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "seed": "node --env-file=.env.local scripts/seed.mjs",
+    "simulator": "node --env-file=.env.local simulator/publish.mjs",
+    "ingest:mqtt": "node --env-file=.env.local --import tsx simulator/ingest.ts",
+    "test": "node --import tsx --test lib/*.test.ts"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.6.1",
+    "@supabase/supabase-js": "^2.49.1",
+    "mqtt": "^5.10.4",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "eslint": "^9.39.1",
+    "eslint-config-next": "^16.4.6",
+    "typescript": "^5.8.2",
+    "tsx": "^4.19.3"
+  }
+}
