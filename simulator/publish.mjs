@@ -1,25 +1,14 @@
-import mqtt from "mqtt";
-
-const brokerUrl = process.env.MQTT_URL;
+const ingestUrl = process.env.INGEST_URL || "http://localhost:3000/api/readings";
 const deviceToken = process.env.DEVICE_INGEST_TOKEN;
 
-if (!brokerUrl || !deviceToken) {
-  throw new Error("MQTT_URL dan DEVICE_INGEST_TOKEN harus diatur.");
+if (!deviceToken) {
+  throw new Error("DEVICE_INGEST_TOKEN harus diatur.");
 }
 
-const broker = new URL(brokerUrl);
-if (broker.protocol !== "mqtts:" && !["localhost", "127.0.0.1"].includes(broker.hostname)) {
-  throw new Error("Koneksi broker jarak jauh harus memakai TLS (mqtts://).");
-}
-
-const coopId = "10000000-0000-4000-8000-000000000001";
 const deviceId = "esp32-prototipe-01";
-const topic = `kasubi/coop/${coopId}/device/${deviceId}/readings`;
-const client = mqtt.connect(brokerUrl, { protocolVersion: 5, reconnectPeriod: 5000 });
 let sequence = 0;
-let publishTimer;
 
-function publishReading() {
+async function publishReading() {
   const phase = Date.now() / 45000;
   const temperature = 31 + 3 * Math.sin(phase);
   const payload = {
@@ -34,38 +23,39 @@ function publishReading() {
     rssi_wifi: -67
   };
 
-  client.publish(
-    topic,
-    JSON.stringify(payload),
-    {
-      qos: 1,
-      properties: { userProperties: { device_token: deviceToken } }
-    },
-    (error) => {
-      if (error) {
-        console.error("Bacaan simulator gagal dikirim.");
-        return;
-      }
-      sequence += 1;
-      console.log(`Bacaan simulator terkirim (${sequence}).`);
+  try {
+    const response = await fetch(ingestUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${deviceToken}`
+      },
+      body: JSON.stringify(payload)
+    });
+
+    if (!response.ok) {
+      console.error(`Bacaan simulator ditolak (HTTP ${response.status}).`);
+      return;
     }
-  );
+
+    sequence += 1;
+    console.log(
+      `Bacaan simulator terkirim (${sequence}): suhu ${payload.suhu_c} °C, kipas ${payload.kipas_aktif ? "MENYALA" : "MATI"}.`
+    );
+  } catch {
+    console.error("Simulator gagal menghubungi endpoint ingest.");
+  }
 }
 
-client.on("connect", () => {
-  if (publishTimer) return;
-  console.log("Simulator MQTT berjalan dengan interval 5 detik.");
-  publishReading();
-  publishTimer = setInterval(publishReading, 5000);
-});
-
-client.on("error", () => {
-  console.error("Simulator gagal terhubung ke broker MQTT.");
-});
+console.log(`Simulator HTTP berjalan ke ${ingestUrl} dengan interval 5 detik.`);
+void publishReading();
+const publishTimer = setInterval(() => {
+  void publishReading();
+}, 5000);
 
 function shutdown() {
-  if (publishTimer) clearInterval(publishTimer);
-  client.end(false, {}, () => process.exit(0));
+  clearInterval(publishTimer);
+  process.exit(0);
 }
 
 process.once("SIGINT", shutdown);

@@ -147,8 +147,8 @@ assertNoError(
     {
       coop_id: coopId,
       parameter: "suhu",
-      batas_waspada: 32,
-      batas_bahaya: 35,
+      batas_waspada: 30,
+      batas_bahaya: 32,
       aksi_aktuator: "tidak_ada",
       aktif: true,
       diperbarui_oleh: adminUser.id

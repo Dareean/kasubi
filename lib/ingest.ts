@@ -82,6 +82,18 @@ function getServiceClient() {
   });
 }
 
+export function extractDeviceToken(headers: Headers): string {
+  const authorization = headers.get("authorization");
+  if (authorization) {
+    const match = /^Bearer\s+(.+)$/i.exec(authorization.trim());
+    if (match?.[1]) {
+      return match[1].trim();
+    }
+  }
+
+  return headers.get("x-device-token")?.trim() ?? "";
+}
+
 export async function ingestSensorReading(
   payloadValue: unknown,
   deviceToken: string,

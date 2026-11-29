@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { deviceUuidFromSlug } from "@/lib/device-id";
-import { parseSensorPayload, PayloadError } from "@/lib/ingest";
+import { extractDeviceToken, parseSensorPayload, PayloadError } from "@/lib/ingest";
 
 const validPayload = {
   device_id: "esp32-prototipe-01",
@@ -55,4 +55,16 @@ test("maps the payload device slug to the seeded database UUID", () => {
     deviceUuidFromSlug("esp32-prototipe-01"),
     "2853a4e2-370a-5d10-834c-65929e846e7b"
   );
+});
+
+test("extracts device token from Bearer Authorization or x-device-token header", () => {
+  assert.equal(
+    extractDeviceToken(new Headers({ authorization: "Bearer rahasia-perangkat" })),
+    "rahasia-perangkat"
+  );
+  assert.equal(
+    extractDeviceToken(new Headers({ "x-device-token": "token-cadangan" })),
+    "token-cadangan"
+  );
+  assert.equal(extractDeviceToken(new Headers()), "");
 });
