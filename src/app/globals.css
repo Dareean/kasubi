@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+:root {
+  --background: #F5F7F6;
+  --foreground: #14201C;
+  --brand-primary: #1F6F5C;
+  --brand-soft: #DDEFE8;
+  --brand-sage: #6FB09B;
+  --surface-card: #FFFFFF;
+  --text-secondary: #5C6B66;
+  --border-default: #D8DFDC;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #laporan-ringkas,
+  #laporan-ringkas * {
+    visibility: visible;
+  }
+  #laporan-ringkas {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}
