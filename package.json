@@ -6,27 +6,33 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint .",
-    "seed": "node --env-file=.env.local scripts/seed.mjs",
-    "simulator": "node --env-file=.env.local simulator/publish.mjs",
-    "ingest:mqtt": "node --env-file=.env.local --import tsx simulator/ingest.ts",
-    "test": "node --import tsx --test lib/*.test.ts"
+    "lint": "eslint",
+    "simulasi": "node scripts/simulasi-perangkat.mjs",
+    "mqtt-bridge": "node scripts/mqtt-bridge.mjs",
+    "telegram:setup": "node scripts/setup-telegram.mjs"
   },
   "dependencies": {
-    "@supabase/ssr": "^0.6.1",
-    "@supabase/supabase-js": "^2.49.1",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.119.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.72.0",
     "mqtt": "^5.10.4",
-    "next": "^16.4.6",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "recharts": "^3.10.1",
+    "tailwind-merge": "^3.7.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^22.13.10",
-    "@types/react": "^19.2.7",
-    "@types/react-dom": "^19.2.3",
-    "eslint": "^9.39.1",
-    "eslint-config-next": "^16.4.6",
-    "typescript": "^5.8.2",
-    "tsx": "^4.19.3"
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
   }
 }
