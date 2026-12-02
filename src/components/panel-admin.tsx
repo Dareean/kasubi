@@ -150,7 +150,7 @@ export function PanelAdminKasubi({
     const targetDevice =
       simDeviceId || perangkatKandang[0]?.id || adminData.devices[0]?.id
     if (!targetDevice) {
-      setPesanError('Belum ada perangkat terdaftar di kandang ini.')
+      setPesanError('Belum ada perangkat terdaftar di kandang ini')
       return
     }
 
@@ -188,7 +188,7 @@ export function PanelAdminKasubi({
     }
     setHasilSimulasi(JSON.stringify(json, null, 2))
     setPesanSukses(
-      `Payload berhasil diproses! Reading #${json.reading_id} (${json.alarm_dipicu?.length ?? 0} alarm dipicu, ${json.perintah_otomatis?.length ?? 0} perintah otomatis).`
+      `Payload diproses: Reading #${json.reading_id} (${json.alarm_dipicu?.length ?? 0} alarm, ${json.perintah_otomatis?.length ?? 0} perintah otomatis)`
     )
     await onRefreshData()
   }
@@ -203,37 +203,37 @@ export function PanelAdminKasubi({
   return (
     <div className="space-y-5">
       {/* Sub-navigasi Panel Admin */}
-      <div className="bg-white rounded-[20px] border border-[#D8DFDC]/70 p-2 flex flex-wrap gap-1.5">
+      <div className="bg-white rounded-2xl border border-[#14201C]/[0.08] p-2 flex flex-wrap gap-1.5">
         {(
           [
             {
               id: 'simulasi',
-              label: 'Simulator IoT (Tahap 1 & 2)',
+              label: 'Simulator IoT',
               icon: Activity,
             },
             {
               id: 'ambang',
-              label: 'Aturan Ambang Batas',
+              label: 'Ambang batas',
               icon: Sliders,
             },
             {
               id: 'kandang_perangkat',
-              label: 'Kandang, ESP32 & Aktuator',
+              label: 'Kandang & ESP32',
               icon: Cpu,
             },
             {
               id: 'pengguna',
-              label: 'Pengguna & Penerima Alarm',
+              label: 'Pengguna & akses',
               icon: Users,
             },
             {
               id: 'workshop',
-              label: 'Workshop & Pendaftar',
+              label: 'Workshop',
               icon: Wrench,
             },
             {
               id: 'audit',
-              label: 'Log Audit & Cron',
+              label: 'Log audit & cron',
               icon: KeyRound,
             },
           ] as const
@@ -248,13 +248,13 @@ export function PanelAdminKasubi({
                 resetNotif()
                 setSubTab(tab.id)
               }}
-              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-medium transition cursor-pointer ${
+              className={`inline-flex items-center gap-2 h-9 px-3 rounded-lg text-xs sm:text-sm font-medium transition-colors duration-150 cursor-pointer ${
                 aktif
-                  ? 'bg-[#DDEFE8] text-[#1F6F5C] font-semibold'
-                  : 'text-[#5C6B66] hover:bg-[#F5F7F6] hover:text-[#14201C]'
+                  ? 'bg-[#E6F2EE] text-[#1F6F5C]'
+                  : 'text-[#515E59] hover:bg-[#F6F7F6] hover:text-[#14201C]'
               }`}
             >
-              <Icon className="w-4 h-4" />
+              <Icon className="w-4 h-4" strokeWidth={1.5} />
               {tab.label}
             </button>
           )
@@ -262,15 +262,21 @@ export function PanelAdminKasubi({
       </div>
 
       {pesanSukses && (
-        <div className="rounded-2xl bg-[#DDEFE8] border border-[#6FB09B] px-4 py-3 text-sm text-[#14201C] flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-[#1F6F5C] shrink-0" />
+        <div className="rounded-xl bg-[#E6F2EE] border border-[#1F6F5C]/25 px-4 py-3 text-xs sm:text-sm text-[#14201C] flex items-center gap-2">
+          <CheckCircle2
+            className="w-4 h-4 text-[#1F6F5C] shrink-0"
+            strokeWidth={1.5}
+          />
           <span>{pesanSukses}</span>
         </div>
       )}
 
       {pesanError && (
-        <div className="rounded-2xl bg-[#FBE9E4] border border-[#B91C1C]/40 px-4 py-3 text-sm text-[#B91C1C] flex items-center gap-2">
-          <ShieldAlert className="w-4 h-4 text-[#B91C1C] shrink-0" />
+        <div className="rounded-xl bg-[#FCECE8] border border-[#B91C1C]/25 px-4 py-3 text-xs sm:text-sm text-[#B91C1C] flex items-center gap-2">
+          <ShieldAlert
+            className="w-4 h-4 text-[#B91C1C] shrink-0"
+            strokeWidth={1.5}
+          />
           <span>{pesanError}</span>
         </div>
       )}
@@ -278,29 +284,27 @@ export function PanelAdminKasubi({
       {/* 1. SUB-TAB SIMULATOR IOT */}
       {subTab === 'simulasi' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div className="bg-white rounded-[20px] p-5 sm:p-6 space-y-4">
-            <div>
-              <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#1F6F5C] bg-[#DDEFE8] px-2.5 py-0.5 rounded-full mb-1.5">
-                Tahap 1 &amp; 2 PRD — Pengujian Meja
-              </span>
-              <h3 className="text-lg font-bold text-[#14201C]">
-                Simulator Pengiriman Payload ESP32 — {coopAktif.nama}
+          <div className="bg-white rounded-2xl border border-[#14201C]/[0.08] p-5 sm:p-6 space-y-5">
+            <div className="space-y-1">
+              <div className="text-xs text-[#6F7C77]">Pengujian perangkat</div>
+              <h3 className="text-lg font-medium text-[#14201C]">
+                Simulator payload ESP32 — {coopAktif.nama}
               </h3>
-              <p className="text-xs text-[#5C6B66] mt-0.5">
-                Mengirim payload JSON sesuai kontrak Bab 8 ke endpoint{' '}
-                <code className="bg-[#F5F7F6] px-1.5 py-0.5 rounded text-[#14201C]">
+              <p className="text-xs text-[#515E59] leading-relaxed">
+                Mengirim payload JSON ke{' '}
+                <code className="bg-[#F6F7F6] px-1.5 py-0.5 rounded font-mono text-[#14201C]">
                   POST /api/readings
                 </code>{' '}
-                untuk membuktikan jalur data, grafik, otomasi kipas/exhaust, dan
-                alarm Telegram.
+                untuk menguji grafik, otomasi kipas dan exhaust, serta alarm
+                Telegram.
               </p>
             </div>
 
             <div className="space-y-2">
-              <div className="text-xs font-semibold text-[#14201C]">
-                Skenario Cepat 1-Ketukan:
+              <div className="text-xs font-medium text-[#14201C]">
+                Skenario cepat
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <button
                   type="button"
                   onClick={() =>
@@ -310,11 +314,11 @@ export function PanelAdminKasubi({
                       gas: 320,
                     })
                   }
-                  className="px-3 py-2.5 rounded-xl text-xs font-semibold bg-[#DDEFE8] text-[#14201C] border border-[#6FB09B]/40 hover:bg-[#CEE7DD] text-left cursor-pointer"
+                  className="px-3 py-2.5 rounded-xl text-xs font-medium bg-[#E6F2EE]/70 text-[#14201C] border border-[#1F6F5C]/20 hover:bg-[#E6F2EE] text-left transition-colors duration-150 cursor-pointer"
                 >
-                  1. Kondisi AMAN
-                  <span className="block text-[11px] font-normal text-[#1F6F5C]">
-                    28,9°C • 68,5% • MQ 320
+                  Kondisi aman
+                  <span className="block font-mono text-[11px] tabular-nums font-normal text-[#1F6F5C] mt-0.5">
+                    28,9 °C · 68,5% · MQ 320
                   </span>
                 </button>
                 <button
@@ -326,11 +330,11 @@ export function PanelAdminKasubi({
                       gas: 430,
                     })
                   }
-                  className="px-3 py-2.5 rounded-xl text-xs font-semibold bg-[#FEF3C7] text-[#92400E] border border-[#E59824]/30 hover:bg-[#FDE68A] text-left cursor-pointer"
+                  className="px-3 py-2.5 rounded-xl text-xs font-medium bg-[#FEF7E6] text-[#A16207] border border-[#D97706]/25 hover:bg-[#FDECC8] text-left transition-colors duration-150 cursor-pointer"
                 >
-                  2. Picu WASPADA
-                  <span className="block text-[11px] font-normal text-[#92400E]">
-                    30,8°C • MQ 430
+                  Picu waspada
+                  <span className="block font-mono text-[11px] tabular-nums font-normal text-[#A16207] mt-0.5">
+                    30,8 °C · MQ 430
                   </span>
                 </button>
                 <button
@@ -342,25 +346,25 @@ export function PanelAdminKasubi({
                       gas: 590,
                     })
                   }
-                  className="px-3 py-2.5 rounded-xl text-xs font-semibold bg-[#FBE9E4] text-[#B91C1C] border border-[#B91C1C]/25 hover:bg-[#F7D7CE] text-left cursor-pointer"
+                  className="px-3 py-2.5 rounded-xl text-xs font-medium bg-[#FCECE8] text-[#B91C1C] border border-[#B91C1C]/25 hover:bg-[#F8DDD6] text-left transition-colors duration-150 cursor-pointer"
                 >
-                  3. Picu BAHAYA + Otomasi
-                  <span className="block text-[11px] font-normal text-[#B91C1C]">
-                    33,4°C • Kipas+Exhaust ON
+                  Picu bahaya + kipas
+                  <span className="block font-mono text-[11px] tabular-nums font-normal text-[#B91C1C] mt-0.5">
+                    33,4 °C · MQ 590
                   </span>
                 </button>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[#D8DFDC]/60">
+            <div className="grid grid-cols-2 gap-3 pt-4 border-t border-[#14201C]/[0.08]">
               <div className="col-span-2">
-                <label className="block text-xs font-semibold text-[#14201C] mb-1">
-                  Perangkat ESP32 Pengirim (<code>device_id</code> UUID)
+                <label className="block text-xs font-medium text-[#14201C] mb-1">
+                  Perangkat ESP32 pengirim
                 </label>
                 <select
                   value={simDeviceId}
                   onChange={(e) => setSimDeviceId(e.target.value)}
-                  className="w-full rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] px-3 py-2 text-xs sm:text-sm text-[#14201C]"
+                  className="w-full h-10 rounded-lg border border-[#14201C]/[0.12] bg-[#F6F7F6] px-3 text-xs sm:text-sm text-[#14201C]"
                 >
                   {perangkatKandang.map((d) => (
                     <option key={d.id} value={d.id}>
@@ -370,19 +374,19 @@ export function PanelAdminKasubi({
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#14201C] mb-1">
-                  Suhu Udara DHT22 (°C)
+                <label className="block text-xs font-medium text-[#14201C] mb-1">
+                  Suhu udara DHT22 (°C)
                 </label>
                 <input
                   type="number"
                   step="0.1"
                   value={simSuhu}
                   onChange={(e) => setSimSuhu(e.target.value)}
-                  className="w-full rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] px-3 py-2 text-sm text-[#14201C]"
+                  className="w-full h-10 rounded-lg border border-[#14201C]/[0.12] bg-[#F6F7F6] px-3 font-mono text-sm tabular-nums text-[#14201C]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#14201C] mb-1">
+                <label className="block text-xs font-medium text-[#14201C] mb-1">
                   Suhu DS18B20 (°C)
                 </label>
                 <input
@@ -390,11 +394,11 @@ export function PanelAdminKasubi({
                   step="0.1"
                   value={simSuhuTanah}
                   onChange={(e) => setSimSuhuTanah(e.target.value)}
-                  className="w-full rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] px-3 py-2 text-sm text-[#14201C]"
+                  className="w-full h-10 rounded-lg border border-[#14201C]/[0.12] bg-[#F6F7F6] px-3 font-mono text-sm tabular-nums text-[#14201C]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#14201C] mb-1">
+                <label className="block text-xs font-medium text-[#14201C] mb-1">
                   Kelembaban DHT22 (%)
                 </label>
                 <input
@@ -402,34 +406,33 @@ export function PanelAdminKasubi({
                   step="0.5"
                   value={simKelembaban}
                   onChange={(e) => setSimKelembaban(e.target.value)}
-                  className="w-full rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] px-3 py-2 text-sm text-[#14201C]"
+                  className="w-full h-10 rounded-lg border border-[#14201C]/[0.12] bg-[#F6F7F6] px-3 font-mono text-sm tabular-nums text-[#14201C]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#14201C] mb-1">
-                  Nilai Sensor Seri MQ
+                <label className="block text-xs font-medium text-[#14201C] mb-1">
+                  Nilai sensor MQ
                 </label>
                 <input
                   type="number"
                   disabled={simNullGas}
                   value={simGas}
                   onChange={(e) => setSimGas(e.target.value)}
-                  className="w-full rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] px-3 py-2 text-sm text-[#14201C] disabled:opacity-50"
+                  className="w-full h-10 rounded-lg border border-[#14201C]/[0.12] bg-[#F6F7F6] px-3 font-mono text-sm tabular-nums text-[#14201C] disabled:opacity-50"
                 />
               </div>
             </div>
 
-            <div className="space-y-2 text-xs text-[#5C6B66] pt-1">
+            <div className="space-y-2 text-xs text-[#515E59]">
               <label className="flex items-center gap-2">
                 <input
                   type="checkbox"
                   checked={simLewatiDurasi}
                   onChange={(e) => setSimLewatiDurasi(e.target.checked)}
-                  className="rounded border-[#D8DFDC]"
                 />
                 <span>
-                  Langsung picu alarm/histeresis tanpa menunggu durasi 5–10
-                  menit (uji meja)
+                  Langsung picu alarm atau histeresis tanpa menunggu durasi
+                  minimum
                 </span>
               </label>
               <label className="flex items-center gap-2">
@@ -437,11 +440,10 @@ export function PanelAdminKasubi({
                   type="checkbox"
                   checked={simAutoAck}
                   onChange={(e) => setSimAutoAck(e.target.checked)}
-                  className="rounded border-[#D8DFDC]"
                 />
                 <span>
-                  Otomatis konfirmasi (<code>ack</code>) perintah kontrol otomatis
-                  dari ESP32
+                  Otomatis konfirmasi (<code className="font-mono">ack</code>)
+                  perintah kontrol dari ESP32
                 </span>
               </label>
               <label className="flex items-center gap-2">
@@ -449,10 +451,10 @@ export function PanelAdminKasubi({
                   type="checkbox"
                   checked={simNullGas}
                   onChange={(e) => setSimNullGas(e.target.checked)}
-                  className="rounded border-[#D8DFDC]"
                 />
                 <span>
-                  Simulasikan sensor MQ gagal baca (<code>gas_nilai: null</code>)
+                  Simulasikan sensor MQ gagal baca (
+                  <code className="font-mono">gas_nilai: null</code>)
                 </span>
               </label>
               <label className="flex items-center gap-2">
@@ -460,22 +462,20 @@ export function PanelAdminKasubi({
                   type="checkbox"
                   checked={simBufferLama}
                   onChange={(e) => setSimBufferLama(e.target.checked)}
-                  className="rounded border-[#D8DFDC]"
                 />
                 <span>
-                  Simulasikan kirim ulang buffer WiFi putus (
-                  <code>dibaca_pada</code> 25 menit lalu)
+                  Simulasikan kirim ulang buffer WiFi putus (25 menit lalu)
                 </span>
               </label>
             </div>
 
-            <div className="flex flex-wrap gap-2 pt-2">
+            <div className="flex flex-wrap gap-2 pt-1">
               <button
                 type="button"
                 onClick={() => kirimSimulasiBacaan()}
-                className="bg-[#1F6F5C] hover:bg-[#18594A] text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition cursor-pointer"
+                className="h-10 bg-[#1F6F5C] hover:bg-[#18594A] text-white font-medium px-4 rounded-lg text-sm transition-colors duration-150 cursor-pointer"
               >
-                Kirim Payload Sensor Sekarang
+                Kirim payload sensor
               </button>
               <button
                 type="button"
@@ -485,34 +485,34 @@ export function PanelAdminKasubi({
                     await aksiSimulasiStatusOfflinePerangkat(coopAktif.id, true)
                     await fetch('/api/cron/offline-check', { method: 'POST' })
                     setPesanSukses(
-                      'Perangkat disimulasikan tidak mengirim data > 15 menit (Offline + Alarm Offline tercatat).'
+                      'Perangkat disimulasikan offline lebih dari 15 menit dan alarm offline tercatat'
                     )
                     await onRefreshData()
                   })
                 }
                 disabled={isPending}
-                className="inline-flex items-center gap-1.5 bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#92400E] font-semibold px-3.5 py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 h-10 bg-[#FEF7E6] hover:bg-[#FDECC8] text-[#A16207] border border-[#D97706]/25 font-medium px-3.5 rounded-lg text-xs sm:text-sm transition-colors duration-150 cursor-pointer"
               >
-                <WifiOff className="w-4 h-4" />
-                Uji Perangkat Offline
+                <WifiOff className="w-4 h-4" strokeWidth={1.5} />
+                Uji perangkat offline
               </button>
             </div>
           </div>
 
-          {/* Kontrak Protokol Bab 8 & Respons JSON */}
-          <div className="bg-[#14201C] text-white rounded-[20px] p-5 sm:p-6 space-y-4 text-xs font-mono">
-            <div>
-              <div className="text-[#6FB09B] font-bold uppercase tracking-wider mb-1 font-sans">
-                Kontrak Data Firmware ESP32 (Bab 8 PRD)
+          {/* Kontrak Protokol & Respons JSON */}
+          <div className="bg-[#14201C] text-[#EDEDED] rounded-2xl p-5 sm:p-6 space-y-4 text-xs font-mono">
+            <div className="space-y-1 font-sans">
+              <div className="text-[#6FB09B] font-medium text-sm">
+                Kontrak protokol firmware ESP32
               </div>
-              <p className="text-[#DDEFE8]/80 font-sans text-xs">
-                Topik MQTT (menunggu konfirmasi Qhiran — Q4) &amp; Endpoint HTTP
-                Cadangan (aktif — Q26) memakai payload JSON yang identik:
+              <p className="text-[#A1A1A6] text-xs leading-relaxed">
+                Topik MQTT dan endpoint HTTP cadangan memakai skema payload JSON
+                yang identik.
               </p>
             </div>
 
-            <div className="bg-black/30 p-3.5 rounded-xl border border-white/10 space-y-1 overflow-x-auto text-[#DDEFE8]">
-              <div className="text-[#E59824]"># Topik MQTT (Bab 8.2):</div>
+            <div className="bg-black/30 p-4 rounded-xl border border-white/[0.08] space-y-1 overflow-x-auto text-[#EDEDED]">
+              <div className="text-[#6FB09B]"># Topik MQTT</div>
               <div>
                 kasubi/coop/{coopAktif.id}/device/
                 {perangkatKandang[0]?.id ?? '{device_id}'}/readings
@@ -521,9 +521,7 @@ export function PanelAdminKasubi({
                 kasubi/coop/{coopAktif.id}/device/
                 {perangkatKandang[0]?.id ?? '{device_id}'}/commands
               </div>
-              <div className="text-[#E59824] pt-2">
-                # Endpoint HTTP Cadangan (Bab 6.3):
-              </div>
+              <div className="text-[#6FB09B] pt-2"># Endpoint HTTP cadangan</div>
               <div>POST /api/readings (Header: x-device-token: ...)</div>
               <div>
                 GET /api/commands/pending?device_id=
@@ -534,11 +532,11 @@ export function PanelAdminKasubi({
             </div>
 
             {hasilSimulasi && (
-              <div>
-                <div className="text-[#6FB09B] font-bold mb-1 font-sans">
-                  Respons Terakhir Server:
+              <div className="space-y-1.5">
+                <div className="text-[#6FB09B] font-medium font-sans text-xs">
+                  Respons terakhir server
                 </div>
-                <pre className="bg-black/30 p-3.5 rounded-xl border border-white/10 overflow-x-auto text-[11px] text-[#DDEFE8]">
+                <pre className="bg-black/30 p-4 rounded-xl border border-white/[0.08] overflow-x-auto text-[11px] text-[#EDEDED]">
                   {hasilSimulasi}
                 </pre>
               </div>
@@ -549,15 +547,15 @@ export function PanelAdminKasubi({
 
       {/* 2. SUB-TAB AMBANG BATAS */}
       {subTab === 'ambang' && (
-        <div className="bg-white rounded-[20px] p-5 sm:p-6 space-y-4">
-          <div>
-            <h3 className="text-lg font-bold text-[#14201C]">
-              Pengaturan Ambang Batas &amp; Otomasi — {coopAktif.nama}
+        <div className="bg-white rounded-2xl border border-[#14201C]/[0.08] p-5 sm:p-6 space-y-5">
+          <div className="space-y-0.5">
+            <h3 className="text-lg font-medium text-[#14201C]">
+              Pengaturan ambang batas &amp; otomasi — {coopAktif.nama}
             </h3>
-            <p className="text-xs text-[#5C6B66]">
-              Sesuai Bab 10, Q10 &amp; Q11: durasi waspada dan bahaya diatur
-              terpisah; aksi otomatis menyala pada level bahaya dan mati setelah
-              kembali aman selama durasi histeresis.
+            <p className="text-xs text-[#515E59] leading-relaxed">
+              Durasi waspada dan bahaya diatur terpisah. Aksi otomatis menyala
+              pada level bahaya dan mati setelah kembali aman selama durasi
+              histeresis.
             </p>
           </div>
 
@@ -581,67 +579,70 @@ export function PanelAdminKasubi({
       {subTab === 'kandang_perangkat' && (
         <div className="space-y-5">
           {tokenBaruTampil && (
-            <div className="rounded-[20px] bg-[#FEF3C7] border border-[#E59824]/50 p-4 space-y-2">
-              <div className="text-sm font-bold text-[#92400E] flex items-center justify-between gap-2">
+            <div className="rounded-2xl bg-[#FEF7E6] border border-[#D97706]/35 p-4 space-y-2.5">
+              <div className="text-sm font-medium text-[#A16207] flex items-center justify-between gap-2">
                 <span>
-                  Token Rahasia Perangkat &ldquo;{tokenBaruTampil.namaPerangkat}
-                  &rdquo; (Salin Sekarang!)
+                  Token rahasia perangkat {tokenBaruTampil.namaPerangkat} (salin
+                  sekarang)
                 </span>
                 <button
                   type="button"
                   onClick={() => {
                     navigator.clipboard.writeText(tokenBaruTampil.token)
-                    setPesanSukses('Token perangkat disalin ke clipboard.')
+                    setPesanSukses('Token perangkat disalin ke papan klip')
                   }}
-                  className="inline-flex items-center gap-1 bg-[#92400E] text-white text-xs px-3 py-1 rounded-lg cursor-pointer"
+                  className="inline-flex items-center gap-1.5 h-8 px-3 bg-[#A16207] text-white text-xs font-medium rounded-lg cursor-pointer"
                 >
-                  <Copy className="w-3.5 h-3.5" />
-                  Salin Token
+                  <Copy className="w-3.5 h-3.5" strokeWidth={1.5} />
+                  Salin token
                 </button>
               </div>
-              <p className="text-xs text-[#92400E]">
-                Database hanya menyimpan SHA-256 <code>token_hash</code>. Token
-                asli ini hanya ditampilkan satu kali:
+              <p className="text-xs text-[#515E59]">
+                Database hanya menyimpan hash SHA-256. Token asli hanya
+                ditampilkan satu kali:
               </p>
-              <code className="block bg-white border border-[#E59824]/40 rounded-xl px-3 py-2 font-mono text-xs sm:text-sm font-bold text-[#14201C] break-all">
+              <code className="block bg-white border border-[#D97706]/30 rounded-lg px-3 py-2 font-mono text-xs sm:text-sm text-[#14201C] break-all">
                 {tokenBaruTampil.token}
               </code>
             </div>
           )}
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <div className="bg-white rounded-[20px] p-5 space-y-4">
-              <h3 className="text-[17px] font-semibold text-[#14201C]">
+            <div className="bg-white rounded-2xl border border-[#14201C]/[0.08] p-5 space-y-4">
+              <h3 className="text-base font-medium text-[#14201C]">
                 Perangkat ESP32 di {coopAktif.nama}
               </h3>
-              <div className="space-y-2.5">
+              <div className="space-y-3">
                 {perangkatKandang.map((d) => (
                   <div
                     key={d.id}
-                    className="rounded-2xl bg-[#F5F7F6] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+                    className="rounded-xl bg-[#F6F7F6] border border-[#14201C]/[0.06] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
                   >
-                    <div>
-                      <div className="font-semibold text-[#14201C] text-sm">
-                        {d.nama}{' '}
+                    <div className="space-y-1 min-w-0">
+                      <div className="font-medium text-[#14201C] text-sm flex items-center gap-2">
+                        <span>{d.nama}</span>
                         <span
-                          className={`ml-1 px-2.5 py-0.5 rounded-full text-[11px] ${
-                            d.token_aktif
-                              ? 'bg-[#DDEFE8] text-[#1F6F5C]'
-                              : 'bg-[#FBE9E4] text-[#B91C1C]'
+                          className={`inline-flex items-center gap-1 text-[11px] font-normal ${
+                            d.token_aktif ? 'text-[#1F6F5C]' : 'text-[#B91C1C]'
                           }`}
                         >
-                          {d.token_aktif ? 'Token Aktif' : 'Token Dicabut'}
+                          <span
+                            className={`w-1.5 h-1.5 rounded-full ${
+                              d.token_aktif ? 'bg-[#1F6F5C]' : 'bg-[#B91C1C]'
+                            }`}
+                          />
+                          {d.token_aktif ? 'Aktif' : 'Dicabut'}
                         </span>
                       </div>
-                      <div className="font-mono text-[11px] text-[#5C6B66]">
+                      <div className="font-mono text-[11px] text-[#6F7C77] truncate">
                         UUID: {d.id}
                       </div>
-                      <div className="text-[#5C6B66]">
-                        Firmware: {d.versi_firmware ?? '—'} • Kirim terakhir:{' '}
+                      <div className="font-mono text-[11px] text-[#515E59]">
+                        Firmware {d.versi_firmware ?? '—'} · Kirim terakhir{' '}
                         {formatWaktuWita(d.terakhir_kirim_pada)}
                       </div>
                     </div>
-                    <div className="flex flex-wrap gap-1.5 shrink-0">
+                    <div className="flex flex-wrap gap-2 shrink-0">
                       <button
                         type="button"
                         onClick={() =>
@@ -664,9 +665,9 @@ export function PanelAdminKasubi({
                             }
                           })
                         }
-                        className="px-2.5 py-1.5 rounded-lg bg-white border border-[#D8DFDC] hover:bg-[#DDEFE8]/40 font-semibold text-[#14201C] cursor-pointer"
+                        className="h-8 px-3 rounded-lg bg-white border border-[#14201C]/[0.10] hover:bg-[#EFF2F0] font-medium text-[#14201C] cursor-pointer"
                       >
-                        Putar Token Baru
+                        Putar token
                       </button>
                       {d.token_aktif && (
                         <button
@@ -681,16 +682,14 @@ export function PanelAdminKasubi({
                                 cabutSaja: true,
                               })
                               if (res.ok) {
-                                setPesanSukses(
-                                  `Token ${d.nama} berhasil dicabut.`
-                                )
+                                setPesanSukses(`Token ${d.nama} dicabut`)
                                 await onRefreshData()
                               }
                             })
                           }
-                          className="px-2.5 py-1.5 rounded-lg bg-[#FBE9E4] hover:bg-[#F7D7CE] font-semibold text-[#B91C1C] cursor-pointer"
+                          className="h-8 px-3 rounded-lg bg-[#FCECE8] hover:bg-[#F8DDD6] font-medium text-[#B91C1C] cursor-pointer"
                         >
-                          Cabut Token
+                          Cabut
                         </button>
                       )}
                     </div>
@@ -698,9 +697,9 @@ export function PanelAdminKasubi({
                 ))}
               </div>
 
-              <div className="pt-3 border-t border-[#D8DFDC]/60 space-y-2">
-                <div className="text-xs font-semibold text-[#14201C]">
-                  Daftarkan ESP32 Baru untuk Kandang Ini:
+              <div className="pt-4 border-t border-[#14201C]/[0.08] space-y-3">
+                <div className="text-xs font-medium text-[#14201C]">
+                  Daftarkan ESP32 baru
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <input
@@ -708,14 +707,14 @@ export function PanelAdminKasubi({
                     placeholder="Nama perangkat (mis. ESP32 Prototipe 02)"
                     value={namaDeviceBaru}
                     onChange={(e) => setNamaDeviceBaru(e.target.value)}
-                    className="rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] px-3 py-2 text-xs sm:text-sm text-[#14201C]"
+                    className="h-9 rounded-lg border border-[#14201C]/[0.12] bg-[#F6F7F6] px-3 text-xs sm:text-sm text-[#14201C]"
                   />
                   <input
                     type="text"
                     placeholder="Versi firmware (mis. v1.1.0)"
                     value={firmwareBaru}
                     onChange={(e) => setFirmwareBaru(e.target.value)}
-                    className="rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] px-3 py-2 text-xs sm:text-sm text-[#14201C]"
+                    className="h-9 rounded-lg border border-[#14201C]/[0.12] bg-[#F6F7F6] px-3 font-mono text-xs sm:text-sm text-[#14201C]"
                   />
                 </div>
                 <button
@@ -741,22 +740,22 @@ export function PanelAdminKasubi({
                       }
                     })
                   }
-                  className="inline-flex items-center gap-1.5 bg-[#1F6F5C] hover:bg-[#18594A] text-white font-semibold px-3.5 py-2 rounded-xl text-xs sm:text-sm disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 h-9 bg-[#1F6F5C] hover:bg-[#18594A] text-white font-medium px-4 rounded-lg text-xs disabled:opacity-50 cursor-pointer"
                 >
-                  <Plus className="w-4 h-4" />
-                  Daftarkan Perangkat &amp; Buat Token
+                  <Plus className="w-4 h-4" strokeWidth={1.5} />
+                  Daftarkan perangkat &amp; buat token
                 </button>
               </div>
             </div>
 
-            <div className="bg-white rounded-[20px] p-5 space-y-4">
-              <div>
-                <h3 className="text-[17px] font-semibold text-[#14201C]">
-                  Susunan Unit Aktuator — {coopAktif.nama}
+            <div className="bg-white rounded-2xl border border-[#14201C]/[0.08] p-5 space-y-4">
+              <div className="space-y-0.5">
+                <h3 className="text-base font-medium text-[#14201C]">
+                  Unit aktuator — {coopAktif.nama}
                 </h3>
-                <p className="text-xs text-[#5C6B66]">
-                  Jenis dan jumlah unit aktuator didaftarkan per kandang tanpa
-                  mengubah kode. Pompa memiliki batas waktu nyala otomatis mati.
+                <p className="text-xs text-[#515E59]">
+                  Jenis dan jumlah unit aktuator diatur per kandang. Pompa
+                  memiliki batas waktu nyala otomatis mati.
                 </p>
               </div>
 
@@ -764,39 +763,43 @@ export function PanelAdminKasubi({
                 {actuatorsKandangIni.map((a) => (
                   <div
                     key={a.id}
-                    className="rounded-2xl bg-[#F5F7F6] p-3.5 flex items-center justify-between text-xs"
+                    className="rounded-xl bg-[#F6F7F6] border border-[#14201C]/[0.06] p-3.5 flex items-center justify-between text-xs"
                   >
                     <div>
-                      <span className="font-semibold text-[#14201C] text-sm">
-                        {a.nama ??
-                          `${a.jenis_aktuator.toUpperCase()} #${a.nomor_unit}`}
+                      <span className="font-medium text-[#14201C] text-sm">
+                        {a.nama ?? `${a.jenis_aktuator} #${a.nomor_unit}`}
                       </span>
-                      <span className="ml-2 text-[#5C6B66]">
-                        ({a.jenis_aktuator} • unit {a.nomor_unit})
+                      <span className="ml-2 font-mono text-[11px] text-[#6F7C77]">
+                        {a.jenis_aktuator} · unit {a.nomor_unit}
                       </span>
                       {a.jenis_aktuator === 'pompa' && (
-                        <div className="text-[#1F6F5C] font-medium mt-0.5">
+                        <div className="text-[#1F6F5C] mt-0.5">
                           Batas nyala otomatis mati:{' '}
-                          {a.durasi_maks_menit ?? 15} menit
+                          <span className="font-mono">
+                            {a.durasi_maks_menit ?? 15} menit
+                          </span>
                         </div>
                       )}
                     </div>
                     <span
-                      className={`px-2.5 py-1 rounded-full font-semibold ${
-                        a.aktif
-                          ? 'bg-[#DDEFE8] text-[#1F6F5C]'
-                          : 'bg-white text-[#5C6B66]'
+                      className={`inline-flex items-center gap-1.5 text-xs ${
+                        a.aktif ? 'text-[#1F6F5C]' : 'text-[#6F7C77]'
                       }`}
                     >
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full ${
+                          a.aktif ? 'bg-[#1F6F5C]' : 'bg-[#BCC5C1]'
+                        }`}
+                      />
                       {a.aktif ? 'Aktif' : 'Nonaktif'}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <div className="pt-3 border-t border-[#D8DFDC]/60 space-y-2">
-                <div className="text-xs font-semibold text-[#14201C]">
-                  Tambah / Perbarui Unit Aktuator:
+              <div className="pt-4 border-t border-[#14201C]/[0.08] space-y-3">
+                <div className="text-xs font-medium text-[#14201C]">
+                  Tambah atau perbarui unit aktuator
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   <select
@@ -804,7 +807,7 @@ export function PanelAdminKasubi({
                     onChange={(e) =>
                       setJenisAktBaru(e.target.value as AktuatorJenis)
                     }
-                    className="rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] px-2.5 py-2 text-xs sm:text-sm text-[#14201C]"
+                    className="h-9 rounded-lg border border-[#14201C]/[0.12] bg-[#F6F7F6] px-2.5 text-xs sm:text-sm text-[#14201C]"
                   >
                     <option value="kipas">Kipas</option>
                     <option value="exhaust">Exhaust Fan</option>
@@ -816,22 +819,21 @@ export function PanelAdminKasubi({
                     max={10}
                     value={unitAktBaru}
                     onChange={(e) => setUnitAktBaru(e.target.value)}
-                    placeholder="Unit ke-"
-                    className="rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] px-2.5 py-2 text-xs sm:text-sm text-[#14201C]"
+                    placeholder="Unit"
+                    className="h-9 rounded-lg border border-[#14201C]/[0.12] bg-[#F6F7F6] px-2.5 font-mono text-xs sm:text-sm tabular-nums text-[#14201C]"
                   />
                   <input
                     type="text"
                     value={namaAktBaru}
                     onChange={(e) => setNamaAktBaru(e.target.value)}
                     placeholder="Nama tampilan"
-                    className="col-span-2 rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] px-2.5 py-2 text-xs sm:text-sm text-[#14201C]"
+                    className="col-span-2 h-9 rounded-lg border border-[#14201C]/[0.12] bg-[#F6F7F6] px-3 text-xs sm:text-sm text-[#14201C]"
                   />
                 </div>
                 {jenisAktBaru === 'pompa' && (
                   <div>
-                    <label className="block text-xs text-[#5C6B66] mb-1">
-                      Batas waktu nyala pompa sebelum mati otomatis (menit —
-                      Q9):
+                    <label className="block text-xs text-[#515E59] mb-1">
+                      Batas waktu nyala sebelum mati otomatis (menit)
                     </label>
                     <input
                       type="number"
@@ -839,7 +841,7 @@ export function PanelAdminKasubi({
                       max={120}
                       value={durasiPompaBaru}
                       onChange={(e) => setDurasiPompaBaru(e.target.value)}
-                      className="w-36 rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] px-3 py-1.5 text-xs sm:text-sm text-[#14201C]"
+                      className="w-36 h-9 rounded-lg border border-[#14201C]/[0.12] bg-[#F6F7F6] px-3 font-mono text-sm tabular-nums text-[#14201C]"
                     />
                   </div>
                 )}
@@ -860,7 +862,7 @@ export function PanelAdminKasubi({
                             : null,
                       })
                       if (res.ok) {
-                        setPesanSukses('Unit aktuator berhasil disimpan.')
+                        setPesanSukses('Unit aktuator tersimpan')
                         setNamaAktBaru('')
                         await onRefreshData()
                       } else {
@@ -868,73 +870,72 @@ export function PanelAdminKasubi({
                       }
                     })
                   }
-                  className="inline-flex items-center gap-1.5 bg-[#1F6F5C] hover:bg-[#18594A] text-white font-semibold px-3.5 py-2 rounded-xl text-xs sm:text-sm cursor-pointer"
+                  className="inline-flex items-center gap-1.5 h-9 bg-[#1F6F5C] hover:bg-[#18594A] text-white font-medium px-4 rounded-lg text-xs cursor-pointer"
                 >
-                  <Plus className="w-4 h-4" />
-                  Simpan Unit Aktuator
+                  <Plus className="w-4 h-4" strokeWidth={1.5} />
+                  Simpan unit aktuator
                 </button>
               </div>
             </div>
           </div>
 
-          {/* Tambah Kandang Pilot Baru */}
-          <div className="bg-white rounded-[20px] p-5 space-y-4">
-            <h3 className="text-[17px] font-semibold text-[#14201C]">
-              Daftar Kandang &amp; Penambahan Kandang Rumah Tangga Pilot
+          {/* Daftar & Tambah Kandang */}
+          <div className="bg-white rounded-2xl border border-[#14201C]/[0.08] p-5 space-y-4">
+            <h3 className="text-base font-medium text-[#14201C]">
+              Daftar kandang rumah tangga
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {adminData.coops.map((c) => (
                 <div
                   key={c.id}
-                  className="rounded-2xl bg-[#F5F7F6] p-4 text-xs space-y-1"
+                  className="rounded-xl bg-[#F6F7F6] border border-[#14201C]/[0.06] p-4 text-xs space-y-1.5"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="font-semibold text-sm text-[#14201C]">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-medium text-sm text-[#14201C]">
                       {c.nama}
                     </span>
-                    <span className="uppercase px-2.5 py-0.5 rounded-full bg-[#DDEFE8] text-[#1F6F5C] font-semibold">
+                    <span className="font-mono text-[11px] text-[#1F6F5C] capitalize">
                       {c.status}
                     </span>
                   </div>
-                  <div className="text-[#5C6B66]">{c.lokasi ?? '—'}</div>
-                  <div className="text-[#14201C]">
-                    Kapasitas fisik: <strong>{c.kapasitas_ekor} ekor</strong> •
-                    Ayam uji resmi:{' '}
-                    <strong>{c.jumlah_uji_ekor ?? 6} ekor</strong> • Ukuran:{' '}
+                  <div className="text-[#515E59]">{c.lokasi ?? '—'}</div>
+                  <div className="font-mono text-[11px] tabular-nums text-[#14201C]">
+                    Kapasitas {c.kapasitas_ekor} ekor · Uji{' '}
+                    {c.jumlah_uji_ekor ?? 6} ekor ·{' '}
                     {c.ukuran_kandang ?? '2 × 2 × 4 m'}
                   </div>
-                  <div className="text-[#5C6B66]">
+                  <div className="font-mono text-[11px] text-[#6F7C77]">
                     Mulai uji: {c.tanggal_mulai_uji ?? '—'}
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="pt-3 border-t border-[#D8DFDC]/60 space-y-3">
-              <div className="text-xs font-semibold text-[#14201C]">
-                Tambah Kandang Baru (tanpa mengubah kode):
+            <div className="pt-4 border-t border-[#14201C]/[0.08] space-y-3">
+              <div className="text-xs font-medium text-[#14201C]">
+                Tambah kandang baru
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <input
                   type="text"
                   placeholder="Nama kandang (mis. Smart Coop Pilot 02)"
                   value={namaKandangBaru}
                   onChange={(e) => setNamaKandangBaru(e.target.value)}
-                  className="rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] px-3 py-2 text-xs sm:text-sm text-[#14201C]"
+                  className="h-9 rounded-lg border border-[#14201C]/[0.12] bg-[#F6F7F6] px-3 text-xs sm:text-sm text-[#14201C]"
                 />
                 <input
                   type="text"
                   placeholder="Lokasi desa / kecamatan"
                   value={lokasiKandangBaru}
                   onChange={(e) => setLokasiKandangBaru(e.target.value)}
-                  className="rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] px-3 py-2 text-xs sm:text-sm text-[#14201C]"
+                  className="h-9 rounded-lg border border-[#14201C]/[0.12] bg-[#F6F7F6] px-3 text-xs sm:text-sm text-[#14201C]"
                 />
                 <select
                   value={statusKandangBaru}
                   onChange={(e) =>
                     setStatusKandangBaru(e.target.value as CoopStatus)
                   }
-                  className="rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] px-3 py-2 text-xs sm:text-sm text-[#14201C]"
+                  className="h-9 rounded-lg border border-[#14201C]/[0.12] bg-[#F6F7F6] px-3 text-xs sm:text-sm text-[#14201C]"
                 >
                   <option value="prototipe">Prototipe</option>
                   <option value="pilot">Pilot</option>
@@ -942,36 +943,36 @@ export function PanelAdminKasubi({
                   <option value="nonaktif">Nonaktif</option>
                 </select>
                 <div>
-                  <label className="block text-[11px] text-[#5C6B66] mb-0.5">
-                    Kapasitas Fisik (ekor)
+                  <label className="block text-[11px] text-[#6F7C77] mb-1">
+                    Kapasitas fisik (ekor)
                   </label>
                   <input
                     type="number"
                     value={kapasitasBaru}
                     onChange={(e) => setKapasitasBaru(e.target.value)}
-                    className="w-full rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] px-3 py-1.5 text-xs sm:text-sm text-[#14201C]"
+                    className="w-full h-9 rounded-lg border border-[#14201C]/[0.12] bg-[#F6F7F6] px-3 font-mono text-sm tabular-nums text-[#14201C]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] text-[#5C6B66] mb-0.5">
-                    Jumlah Ayam Uji Resmi (ekor)
+                  <label className="block text-[11px] text-[#6F7C77] mb-1">
+                    Jumlah ayam uji resmi (ekor)
                   </label>
                   <input
                     type="number"
                     value={jumlahUjiBaru}
                     onChange={(e) => setJumlahUjiBaru(e.target.value)}
-                    className="w-full rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] px-3 py-1.5 text-xs sm:text-sm text-[#14201C]"
+                    className="w-full h-9 rounded-lg border border-[#14201C]/[0.12] bg-[#F6F7F6] px-3 font-mono text-sm tabular-nums text-[#14201C]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] text-[#5C6B66] mb-0.5">
-                    Tanggal Mulai Uji (Q20)
+                  <label className="block text-[11px] text-[#6F7C77] mb-1">
+                    Tanggal mulai uji
                   </label>
                   <input
                     type="date"
                     value={mulaiUjiBaru}
                     onChange={(e) => setMulaiUjiBaru(e.target.value)}
-                    className="w-full rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] px-3 py-1.5 text-xs sm:text-sm text-[#14201C]"
+                    className="w-full h-9 rounded-lg border border-[#14201C]/[0.12] bg-[#F6F7F6] px-3 font-mono text-sm tabular-nums text-[#14201C]"
                   />
                 </div>
               </div>
@@ -990,7 +991,7 @@ export function PanelAdminKasubi({
                       tanggal_mulai_uji: mulaiUjiBaru || null,
                     })
                     if (res.ok) {
-                      setPesanSukses('Kandang baru berhasil ditambahkan.')
+                      setPesanSukses('Kandang baru ditambahkan')
                       setNamaKandangBaru('')
                       setLokasiKandangBaru('')
                       await onRefreshData()
@@ -999,10 +1000,10 @@ export function PanelAdminKasubi({
                     }
                   })
                 }
-                className="inline-flex items-center gap-1.5 bg-[#1F6F5C] hover:bg-[#18594A] text-white font-semibold px-4 py-2 rounded-xl text-xs sm:text-sm disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-1.5 h-9 bg-[#1F6F5C] hover:bg-[#18594A] text-white font-medium px-4 rounded-lg text-xs disabled:opacity-50 cursor-pointer"
               >
-                <Plus className="w-4 h-4" />
-                Tambah Kandang
+                <Plus className="w-4 h-4" strokeWidth={1.5} />
+                Tambah kandang
               </button>
             </div>
           </div>
@@ -1012,13 +1013,13 @@ export function PanelAdminKasubi({
       {/* 4. SUB-TAB PENGGUNA & PENERIMA ALARM */}
       {subTab === 'pengguna' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div className="bg-white rounded-[20px] p-5 space-y-4">
-            <div>
-              <h3 className="text-[17px] font-semibold text-[#14201C]">
-                Buat Akun Pengguna Baru (Onboarding — Q17)
+          <div className="bg-white rounded-2xl border border-[#14201C]/[0.08] p-5 space-y-4">
+            <div className="space-y-0.5">
+              <h3 className="text-base font-medium text-[#14201C]">
+                Buat akun pengguna baru
               </h3>
-              <p className="text-xs text-[#5C6B66]">
-                Admin menentukan email &amp; kata sandi sementara. Pengguna wajib
+              <p className="text-xs text-[#515E59]">
+                Admin menentukan email dan kata sandi sementara. Pengguna wajib
                 mengganti kata sandinya saat login pertama.
               </p>
             </div>
@@ -1026,65 +1027,65 @@ export function PanelAdminKasubi({
             <div className="space-y-3 text-xs sm:text-sm">
               <input
                 type="text"
-                placeholder="Nama lengkap (mis. Pak Budi — Pilot 02)"
+                placeholder="Nama lengkap (mis. Pak Budi)"
                 value={namaUserBaru}
                 onChange={(e) => setNamaUserBaru(e.target.value)}
-                className="w-full rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] px-3 py-2 text-[#14201C]"
+                className="w-full h-10 rounded-lg border border-[#14201C]/[0.12] bg-[#F6F7F6] px-3 text-[#14201C]"
               />
               <input
                 type="email"
                 placeholder="Email login (mis. budi@kasubi.id)"
                 value={emailUserBaru}
                 onChange={(e) => setEmailUserBaru(e.target.value)}
-                className="w-full rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] px-3 py-2 text-[#14201C]"
+                className="w-full h-10 rounded-lg border border-[#14201C]/[0.12] bg-[#F6F7F6] px-3 text-[#14201C]"
               />
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs text-[#5C6B66] mb-1">
-                    Kata Sandi Sementara
+                  <label className="block text-xs text-[#515E59] mb-1">
+                    Kata sandi sementara
                   </label>
                   <input
                     type="text"
                     value={passSementaraBaru}
                     onChange={(e) => setPassSementaraBaru(e.target.value)}
-                    className="w-full rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] px-3 py-2 text-[#14201C]"
+                    className="w-full h-10 rounded-lg border border-[#14201C]/[0.12] bg-[#F6F7F6] px-3 font-mono text-[#14201C]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-[#5C6B66] mb-1">
-                    Peran Global (Q14)
+                  <label className="block text-xs text-[#515E59] mb-1">
+                    Peran akun
                   </label>
                   <select
                     value={roleUserBaru}
                     onChange={(e) =>
                       setRoleUserBaru(e.target.value as UserRole)
                     }
-                    className="w-full rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] px-3 py-2 text-[#14201C]"
+                    className="w-full h-10 rounded-lg border border-[#14201C]/[0.12] bg-[#F6F7F6] px-3 text-[#14201C]"
                   >
                     <option value="peternak">Peternak / Anggota</option>
-                    <option value="viewer">Viewer (Hanya Lihat)</option>
+                    <option value="viewer">Pemantau (hanya lihat)</option>
                     <option value="admin">Admin Tim Kasubi</option>
                   </select>
                 </div>
               </div>
               <input
                 type="text"
-                placeholder="Telegram Chat ID (opsional, bisa ditautkan lewat /start)"
+                placeholder="Telegram Chat ID (opsional)"
                 value={tgUserBaru}
                 onChange={(e) => setTgUserBaru(e.target.value)}
-                className="w-full rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] px-3 py-2 text-[#14201C]"
+                className="w-full h-10 rounded-lg border border-[#14201C]/[0.12] bg-[#F6F7F6] px-3 font-mono text-[#14201C] placeholder:font-sans"
               />
 
               {roleUserBaru !== 'admin' && (
-                <div className="rounded-2xl bg-[#F5F7F6] p-3.5 space-y-2">
-                  <div className="text-xs font-semibold text-[#14201C]">
-                    Tetapkan Akses Kandang Awal (<code>coop_members</code>):
+                <div className="rounded-xl bg-[#F6F7F6] border border-[#14201C]/[0.06] p-3.5 space-y-2.5">
+                  <div className="text-xs font-medium text-[#14201C]">
+                    Akses kandang awal
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <select
                       value={coopAksesBaru}
                       onChange={(e) => setCoopAksesBaru(e.target.value)}
-                      className="rounded-xl border border-[#D8DFDC] bg-white px-2.5 py-1.5 text-xs text-[#14201C]"
+                      className="h-9 rounded-lg border border-[#14201C]/[0.12] bg-white px-2.5 text-xs text-[#14201C]"
                     >
                       {adminData.coops.map((c) => (
                         <option key={c.id} value={c.id}>
@@ -1097,25 +1098,20 @@ export function PanelAdminKasubi({
                       onChange={(e) =>
                         setPeranKandangBaru(e.target.value as PeranKandang)
                       }
-                      className="rounded-xl border border-[#D8DFDC] bg-white px-2.5 py-1.5 text-xs text-[#14201C]"
+                      className="h-9 rounded-lg border border-[#14201C]/[0.12] bg-white px-2.5 text-xs text-[#14201C]"
                     >
-                      <option value="pengelola">
-                        Pengelola (Kontrol + Log)
-                      </option>
-                      <option value="pencatat">Pencatat (Isi Log Saja)</option>
-                      <option value="pemantau">Pemantau (Lihat Saja)</option>
+                      <option value="pengelola">Pengelola</option>
+                      <option value="pencatat">Pencatat</option>
+                      <option value="pemantau">Pemantau</option>
                     </select>
                   </div>
-                  <label className="flex items-center gap-2 text-xs text-[#5C6B66]">
+                  <label className="flex items-center gap-2 text-xs text-[#515E59]">
                     <input
                       type="checkbox"
                       checked={terimaAlarmBaru}
                       onChange={(e) => setTerimaAlarmBaru(e.target.checked)}
                     />
-                    <span>
-                      Terima alarm Telegram dari kandang ini (
-                      <code>terima_alarm</code>)
-                    </span>
+                    <span>Terima alarm Telegram dari kandang ini</span>
                   </label>
                 </div>
               )}
@@ -1142,23 +1138,23 @@ export function PanelAdminKasubi({
                     }
                     await onRefreshData()
                     setPesanSukses(
-                      `Akun ${emailUserBaru} berhasil dibuat (wajib ganti password saat login pertama).`
+                      `Akun ${emailUserBaru} dibuat (wajib ganti kata sandi saat masuk pertama)`
                     )
                     setNamaUserBaru('')
                     setEmailUserBaru('')
                   })
                 }
-                className="bg-[#1F6F5C] hover:bg-[#18594A] text-white font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm disabled:opacity-50 cursor-pointer"
+                className="h-10 bg-[#1F6F5C] hover:bg-[#18594A] text-white font-medium px-4 rounded-lg text-sm disabled:opacity-50 cursor-pointer"
               >
-                Buat Akun Pengguna
+                Buat akun pengguna
               </button>
             </div>
           </div>
 
           {/* Daftar Pengguna & Penugasan Kandang */}
-          <div className="bg-white rounded-[20px] p-5 space-y-4">
-            <h3 className="text-[17px] font-semibold text-[#14201C]">
-              Daftar Pengguna &amp; Hak Akses per Kandang
+          <div className="bg-white rounded-2xl border border-[#14201C]/[0.08] p-5 space-y-4">
+            <h3 className="text-base font-medium text-[#14201C]">
+              Daftar pengguna &amp; hak akses
             </h3>
             <div className="space-y-3 max-h-[540px] overflow-y-auto pr-1">
               {adminData.users.map((u) => {
@@ -1168,22 +1164,22 @@ export function PanelAdminKasubi({
                 return (
                   <div
                     key={u.id}
-                    className="rounded-2xl bg-[#F5F7F6] p-3.5 text-xs space-y-2"
+                    className="rounded-xl bg-[#F6F7F6] border border-[#14201C]/[0.06] p-4 text-xs space-y-2.5"
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <div className="font-semibold text-sm text-[#14201C]">
+                      <div className="space-y-0.5">
+                        <div className="font-medium text-sm text-[#14201C]">
                           {u.nama}
                         </div>
-                        <div className="text-[#5C6B66]">
-                          {u.email} • Role:{' '}
-                          <strong className="uppercase text-[#14201C]">
+                        <div className="text-[#515E59]">
+                          {u.email} ·{' '}
+                          <span className="capitalize text-[#14201C]">
                             {u.role}
-                          </strong>
+                          </span>
                         </div>
-                        <div className="text-[#5C6B66]">
-                          Telegram Chat ID:{' '}
-                          <code className="bg-white px-1.5 py-0.5 rounded text-[#14201C]">
+                        <div className="text-[#6F7C77]">
+                          Telegram:{' '}
+                          <code className="font-mono text-[#14201C]">
                             {u.telegram_chat_id ?? 'Belum ditautkan'}
                           </code>
                         </div>
@@ -1204,18 +1200,23 @@ export function PanelAdminKasubi({
                             await onRefreshData()
                           })
                         }
-                        className={`px-2.5 py-1 rounded-full font-semibold cursor-pointer ${
+                        className={`inline-flex items-center gap-1.5 h-7 px-2.5 rounded-md font-medium cursor-pointer ${
                           u.aktif
-                            ? 'bg-[#DDEFE8] text-[#1F6F5C]'
-                            : 'bg-[#FBE9E4] text-[#B91C1C]'
+                            ? 'bg-[#E6F2EE] text-[#1F6F5C]'
+                            : 'bg-[#FCECE8] text-[#B91C1C]'
                         }`}
                       >
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full ${
+                            u.aktif ? 'bg-[#1F6F5C]' : 'bg-[#B91C1C]'
+                          }`}
+                        />
                         {u.aktif ? 'Aktif' : 'Nonaktif'}
                       </button>
                     </div>
 
                     {u.role === 'admin' ? (
-                      <label className="flex items-center gap-2 text-xs text-[#1F6F5C] bg-[#DDEFE8] px-3 py-1.5 rounded-xl">
+                      <label className="flex items-center gap-2 text-xs text-[#1F6F5C] bg-[#E6F2EE]/70 px-3 py-2 rounded-lg">
                         <input
                           type="checkbox"
                           checked={u.terima_alarm_semua}
@@ -1234,14 +1235,12 @@ export function PanelAdminKasubi({
                             })
                           }
                         />
-                        <span>
-                          Admin menerima alarm Telegram dari semua kandang (Q15)
-                        </span>
+                        <span>Terima alarm Telegram dari semua kandang</span>
                       </label>
                     ) : (
-                      <div className="space-y-1.5 pt-2 border-t border-[#D8DFDC]/60">
-                        <div className="font-semibold text-[#14201C]">
-                          Akses Kandang (<code>coop_members</code>):
+                      <div className="space-y-2 pt-2 border-t border-[#14201C]/[0.08]">
+                        <div className="font-medium text-[#515E59]">
+                          Akses kandang
                         </div>
                         {adminData.coops.map((c) => {
                           const m = keanggotaan.find(
@@ -1250,7 +1249,7 @@ export function PanelAdminKasubi({
                           return (
                             <div
                               key={c.id}
-                              className="flex flex-wrap items-center justify-between gap-2 bg-white px-2.5 py-1.5 rounded-xl border border-[#D8DFDC]/60"
+                              className="flex flex-wrap items-center justify-between gap-2 bg-white px-3 py-2 rounded-lg border border-[#14201C]/[0.07]"
                             >
                               <span className="font-medium text-[#14201C]">
                                 {c.nama}
@@ -1271,15 +1270,15 @@ export function PanelAdminKasubi({
                                       await onRefreshData()
                                     })
                                   }
-                                  className="rounded-lg border border-[#D8DFDC] px-2 py-1 text-xs bg-[#F5F7F6] text-[#14201C]"
+                                  className="h-7 rounded-md border border-[#14201C]/[0.12] px-2 text-xs bg-[#F6F7F6] text-[#14201C]"
                                 >
-                                  <option value="hapus">Tidak Ada Akses</option>
+                                  <option value="hapus">Tidak ada akses</option>
                                   <option value="pengelola">Pengelola</option>
                                   <option value="pencatat">Pencatat</option>
                                   <option value="pemantau">Pemantau</option>
                                 </select>
                                 {m && (
-                                  <label className="inline-flex items-center gap-1 text-[11px] text-[#5C6B66]">
+                                  <label className="inline-flex items-center gap-1 text-[11px] text-[#515E59]">
                                     <input
                                       type="checkbox"
                                       checked={m.terima_alarm}
@@ -1315,87 +1314,87 @@ export function PanelAdminKasubi({
       {/* 5. SUB-TAB WORKSHOP & PENDAFTAR */}
       {subTab === 'workshop' && (
         <div className="space-y-5">
-          <div className="bg-white rounded-[20px] p-5 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <h3 className="text-[17px] font-semibold text-[#14201C]">
-                  Pengaturan Informasi &amp; Kuota Workshop (Modul G &amp; Q23)
+          <div className="bg-white rounded-2xl border border-[#14201C]/[0.08] p-5 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="space-y-0.5">
+                <h3 className="text-base font-medium text-[#14201C]">
+                  Informasi &amp; kuota workshop
                 </h3>
-                <p className="text-xs text-[#5C6B66]">
-                  Target SMART goal: 10–15 peserta. Halaman publik otomatis
-                  menutup formulir bila jumlah pendaftar mencapai kuota.
+                <p className="text-xs text-[#515E59]">
+                  Formulir publik otomatis ditutup ketika jumlah pendaftar
+                  mencapai kuota.
                 </p>
               </div>
               <a
                 href={`/api/export/peserta-workshop${wsId ? `?workshop_id=${wsId}` : ''}`}
-                className="inline-flex items-center gap-1.5 bg-[#1F6F5C] hover:bg-[#18594A] text-white font-semibold px-3.5 py-2 rounded-xl text-xs shrink-0"
+                className="inline-flex items-center gap-1.5 h-9 bg-[#1F6F5C] hover:bg-[#18594A] text-white font-medium px-3.5 rounded-lg text-xs shrink-0 transition-colors duration-150"
               >
-                <Download className="w-4 h-4" />
-                Unduh CSV Daftar Peserta
+                <Download className="w-4 h-4" strokeWidth={1.5} />
+                Unduh CSV peserta
               </a>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold text-[#14201C] mb-1">
-                  Judul Workshop
+                <label className="block text-xs font-medium text-[#14201C] mb-1">
+                  Judul workshop
                 </label>
                 <input
                   type="text"
                   value={wsJudul}
                   onChange={(e) => setWsJudul(e.target.value)}
-                  className="w-full rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] px-3 py-2 text-[#14201C]"
+                  className="w-full h-10 rounded-lg border border-[#14201C]/[0.12] bg-[#F6F7F6] px-3 text-[#14201C]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#14201C] mb-1">
-                  Status Pendaftaran
+                <label className="block text-xs font-medium text-[#14201C] mb-1">
+                  Status pendaftaran
                 </label>
                 <select
                   value={wsStatus}
                   onChange={(e) =>
                     setWsStatus(e.target.value as WorkshopStatus)
                   }
-                  className="w-full rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] px-3 py-2 text-[#14201C]"
+                  className="w-full h-10 rounded-lg border border-[#14201C]/[0.12] bg-[#F6F7F6] px-3 text-[#14201C]"
                 >
                   <option value="buka">Buka</option>
                   <option value="tutup">Tutup</option>
                   <option value="selesai">Selesai</option>
-                  <option value="draf">Draf (Sembunyikan)</option>
+                  <option value="draf">Draf (sembunyikan)</option>
                 </select>
               </div>
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold text-[#14201C] mb-1">
-                  Lokasi Acara
+                <label className="block text-xs font-medium text-[#14201C] mb-1">
+                  Lokasi acara
                 </label>
                 <input
                   type="text"
                   value={wsLokasi}
                   onChange={(e) => setWsLokasi(e.target.value)}
-                  className="w-full rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] px-3 py-2 text-[#14201C]"
+                  className="w-full h-10 rounded-lg border border-[#14201C]/[0.12] bg-[#F6F7F6] px-3 text-[#14201C]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#14201C] mb-1">
-                  Kuota Maksimal Peserta
+                <label className="block text-xs font-medium text-[#14201C] mb-1">
+                  Kuota maksimal
                 </label>
                 <input
                   type="number"
                   min={1}
                   value={wsKuota}
                   onChange={(e) => setWsKuota(e.target.value)}
-                  className="w-full rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] px-3 py-2 text-[#14201C]"
+                  className="w-full h-10 rounded-lg border border-[#14201C]/[0.12] bg-[#F6F7F6] px-3 font-mono tabular-nums text-[#14201C]"
                 />
               </div>
               <div className="sm:col-span-3">
-                <label className="block text-xs font-semibold text-[#14201C] mb-1">
-                  Deskripsi Singkat
+                <label className="block text-xs font-medium text-[#14201C] mb-1">
+                  Deskripsi singkat
                 </label>
                 <textarea
                   rows={2}
                   value={wsDeskripsi}
                   onChange={(e) => setWsDeskripsi(e.target.value)}
-                  className="w-full rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] px-3 py-2 text-[#14201C]"
+                  className="w-full rounded-lg border border-[#14201C]/[0.12] bg-[#F6F7F6] p-3 text-[#14201C]"
                 />
               </div>
             </div>
@@ -1417,57 +1416,63 @@ export function PanelAdminKasubi({
                     jadwalSelesai: wsUtama?.jadwal_selesai,
                   })
                   if (res.ok) {
-                    setPesanSukses('Pengaturan workshop berhasil diperbarui.')
+                    setPesanSukses('Pengaturan workshop diperbarui')
                     await onRefreshData()
                   } else {
                     setPesanError(res.error ?? 'Gagal')
                   }
                 })
               }
-              className="bg-[#1F6F5C] hover:bg-[#18594A] text-white font-semibold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer"
+              className="h-9 bg-[#1F6F5C] hover:bg-[#18594A] text-white font-medium px-4 rounded-lg text-xs cursor-pointer"
             >
-              Simpan Pengaturan Workshop
+              Simpan pengaturan workshop
             </button>
           </div>
 
-          <div className="bg-white rounded-[20px] p-5 space-y-3">
-            <h4 className="text-sm font-semibold text-[#14201C]">
-              Daftar Pendaftar Workshop ({adminData.workshopRegistrations.length}{' '}
-              orang — Nomor WhatsApp hanya terlihat oleh Admin)
+          <div className="bg-white rounded-2xl border border-[#14201C]/[0.08] p-5 space-y-4">
+            <h4 className="text-base font-medium text-[#14201C]">
+              Daftar pendaftar (
+              <span className="font-mono tabular-nums">
+                {adminData.workshopRegistrations.length}
+              </span>{' '}
+              peserta)
             </h4>
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#D8DFDC] text-[#5C6B66]">
-                    <th className="py-2 pr-3 font-medium">Nama Peserta</th>
-                    <th className="py-2 pr-3 font-medium">Nomor WhatsApp</th>
-                    <th className="py-2 pr-3 font-medium">Asal</th>
-                    <th className="py-2 pr-3 font-medium">Pengalaman</th>
-                    <th className="py-2 pr-3 font-medium">Waktu Daftar</th>
-                    <th className="py-2 font-medium">Status Kehadiran</th>
+                  <tr className="border-b border-[#14201C]/[0.08] text-[#6F7C77]">
+                    <th className="py-2 pr-4 font-normal">Nama peserta</th>
+                    <th className="py-2 pr-4 font-normal">WhatsApp</th>
+                    <th className="py-2 pr-4 font-normal">Asal</th>
+                    <th className="py-2 pr-4 font-normal">Pengalaman</th>
+                    <th className="py-2 pr-4 font-normal">Waktu daftar</th>
+                    <th className="py-2 font-normal text-right">Kehadiran</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#D8DFDC]/60">
+                <tbody className="divide-y divide-[#14201C]/[0.06]">
                   {adminData.workshopRegistrations.map((r) => (
-                    <tr key={r.id}>
-                      <td className="py-2.5 pr-3 font-semibold text-[#14201C]">
+                    <tr
+                      key={r.id}
+                      className="hover:bg-[#F6F7F6] transition-colors duration-150"
+                    >
+                      <td className="py-3 pr-4 font-medium text-[#14201C]">
                         {r.nama}
                       </td>
-                      <td className="py-2.5 pr-3 font-mono text-[#1F6F5C]">
+                      <td className="py-3 pr-4 font-mono tabular-nums text-[#1F6F5C]">
                         {r.kontak_wa}
                       </td>
-                      <td className="py-2.5 pr-3 text-[#5C6B66]">
+                      <td className="py-3 pr-4 text-[#515E59]">
                         {r.asal ?? '—'}
                       </td>
-                      <td className="py-2.5 pr-3 text-[#5C6B66]">
+                      <td className="py-3 pr-4 text-[#515E59]">
                         {r.sudah_beternak
                           ? `Sudah (${r.jumlah_ayam_dimiliki ?? 0} ekor)`
                           : 'Pemula'}
                       </td>
-                      <td className="py-2.5 pr-3 text-[#5C6B66]">
+                      <td className="py-3 pr-4 font-mono tabular-nums text-[#6F7C77]">
                         {formatWaktuWita(r.terdaftar_pada)}
                       </td>
-                      <td className="py-2.5">
+                      <td className="py-3 text-right">
                         <select
                           value={r.status_hadir}
                           onChange={(e) =>
@@ -1479,11 +1484,11 @@ export function PanelAdminKasubi({
                               await onRefreshData()
                             })
                           }
-                          className="rounded-lg border border-[#D8DFDC] bg-[#F5F7F6] px-2 py-1 text-xs text-[#14201C]"
+                          className="h-7 rounded-md border border-[#14201C]/[0.12] bg-[#F6F7F6] px-2 text-xs text-[#14201C]"
                         >
                           <option value="terdaftar">Terdaftar</option>
                           <option value="hadir">Hadir</option>
-                          <option value="tidak_hadir">Tidak Hadir</option>
+                          <option value="tidak_hadir">Tidak hadir</option>
                         </select>
                       </td>
                     </tr>
@@ -1497,16 +1502,15 @@ export function PanelAdminKasubi({
 
       {/* 6. SUB-TAB AUDIT LOGS & AGREGASI */}
       {subTab === 'audit' && (
-        <div className="bg-white rounded-[20px] p-5 space-y-4">
+        <div className="bg-white rounded-2xl border border-[#14201C]/[0.08] p-5 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h3 className="text-[17px] font-semibold text-[#14201C]">
-                Log Audit Keamanan &amp; Tugas Agregasi Data (Q18 &amp; Bab 7.3)
+            <div className="space-y-0.5">
+              <h3 className="text-base font-medium text-[#14201C]">
+                Log audit keamanan &amp; agregasi data
               </h3>
-              <p className="text-xs text-[#5C6B66]">
-                Mencatat setiap perubahan token perangkat, perubahan peran
-                pengguna, ambang batas, serta eksekusi agregasi &amp; retensi 90
-                hari.
+              <p className="text-xs text-[#515E59]">
+                Mencatat perubahan token perangkat, hak akses, ambang batas,
+                serta eksekusi agregasi dan retensi 90 hari.
               </p>
             </div>
             <button
@@ -1519,45 +1523,48 @@ export function PanelAdminKasubi({
                 const json = await res.json()
                 if (json.ok) {
                   setPesanSukses(
-                    `Agregasi selesai: ${json.ringkasan_jam_diperbarui} ringkasan jam diperbarui.`
+                    `Agregasi selesai: ${json.ringkasan_jam_diperbarui} ringkasan jam diperbarui`
                   )
                   await onRefreshData()
                 }
               }}
-              className="inline-flex items-center gap-1.5 bg-[#14201C] hover:bg-[#1F6F5C] text-white font-semibold px-3.5 py-2 rounded-xl text-xs shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-9 bg-[#14201C] hover:bg-[#1F6F5C] text-white font-medium px-3.5 rounded-lg text-xs shrink-0 transition-colors duration-150 cursor-pointer"
             >
-              <RefreshCw className="w-3.5 h-3.5" />
-              Jalankan Agregasi &amp; Cek Retensi Sekarang
+              <RefreshCw className="w-3.5 h-3.5" strokeWidth={1.5} />
+              Jalankan agregasi sekarang
             </button>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#D8DFDC] text-[#5C6B66]">
-                  <th className="py-2 pr-3 font-medium">Waktu (WITA)</th>
-                  <th className="py-2 pr-3 font-medium">Pelaku</th>
-                  <th className="py-2 pr-3 font-medium">Aksi</th>
-                  <th className="py-2 pr-3 font-medium">Target</th>
-                  <th className="py-2 font-medium">Detail</th>
+                <tr className="border-b border-[#14201C]/[0.08] text-[#6F7C77]">
+                  <th className="py-2 pr-4 font-normal">Waktu (WITA)</th>
+                  <th className="py-2 pr-4 font-normal">Pelaku</th>
+                  <th className="py-2 pr-4 font-normal">Aksi</th>
+                  <th className="py-2 pr-4 font-normal">Target</th>
+                  <th className="py-2 font-normal">Detail</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#D8DFDC]/60">
+              <tbody className="divide-y divide-[#14201C]/[0.06]">
                 {adminData.auditLogs.map((a) => (
-                  <tr key={a.id}>
-                    <td className="py-2 pr-3 text-[#5C6B66] whitespace-nowrap">
+                  <tr
+                    key={a.id}
+                    className="hover:bg-[#F6F7F6] transition-colors duration-150"
+                  >
+                    <td className="py-2.5 pr-4 font-mono tabular-nums text-[#6F7C77] whitespace-nowrap">
                       {formatWaktuWita(a.dibuat_pada)}
                     </td>
-                    <td className="py-2 pr-3 font-medium text-[#14201C]">
+                    <td className="py-2.5 pr-4 font-medium text-[#14201C]">
                       {a.pelaku_nama ?? a.pelaku_user_id ?? 'Sistem'}
                     </td>
-                    <td className="py-2 pr-3 font-mono font-semibold text-[#1F6F5C]">
+                    <td className="py-2.5 pr-4 font-mono text-[#1F6F5C]">
                       {a.aksi}
                     </td>
-                    <td className="py-2 pr-3 text-[#5C6B66]">
+                    <td className="py-2.5 pr-4 text-[#515E59]">
                       {a.target_tabel ?? '—'}
                     </td>
-                    <td className="py-2 font-mono text-[11px] text-[#5C6B66]">
+                    <td className="py-2.5 font-mono text-[11px] text-[#6F7C77]">
                       {a.detail ? JSON.stringify(a.detail) : '—'}
                     </td>
                   </tr>
@@ -1607,48 +1614,48 @@ function ThresholdRuleEditorCard({
 
   const judul =
     rule.parameter === 'suhu'
-      ? 'Suhu Udara (°C)'
+      ? 'Suhu udara (°C)'
       : rule.parameter === 'kelembaban'
-        ? 'Kelembaban Udara (%)'
+        ? 'Kelembaban udara (%)'
         : rule.parameter === 'gas'
-          ? 'Kualitas Udara / Gas (MQ)'
-          : 'Deteksi Perangkat Offline (menit tanpa data)'
+          ? 'Kualitas udara / gas (MQ)'
+          : 'Deteksi perangkat offline (menit)'
 
   return (
-    <div className="rounded-2xl bg-[#F5F7F6] border border-[#D8DFDC]/80 p-4 space-y-3 text-xs">
-      <div className="flex items-center justify-between">
-        <span className="font-semibold text-sm text-[#14201C]">{judul}</span>
-        <label className="inline-flex items-center gap-1.5 font-semibold text-[#14201C]">
+    <div className="rounded-xl bg-[#F6F7F6] border border-[#14201C]/[0.08] p-4 space-y-3 text-xs">
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-medium text-sm text-[#14201C]">{judul}</span>
+        <label className="inline-flex items-center gap-1.5 font-medium text-[#14201C]">
           <input
             type="checkbox"
             checked={aktif}
             onChange={(e) => setAktif(e.target.checked)}
           />
-          <span>Aturan Aktif</span>
+          <span>Aktif</span>
         </label>
       </div>
 
-      <div className="grid grid-cols-2 gap-2.5">
+      <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="block text-[#5C6B66] mb-0.5">Batas Waspada</label>
+          <label className="block text-[#515E59] mb-1">Batas waspada</label>
           <input
             type="number"
             step="0.5"
             value={waspada}
             onChange={(e) => setWaspada(e.target.value)}
-            placeholder="Kosong = tidak ada"
-            className="w-full rounded-xl border border-[#D8DFDC] bg-white px-2.5 py-1.5 text-sm text-[#14201C]"
+            placeholder="Kosong = nonaktif"
+            className="w-full h-9 rounded-lg border border-[#14201C]/[0.12] bg-white px-3 font-mono text-sm tabular-nums text-[#14201C]"
           />
         </div>
         <div>
-          <label className="block text-[#5C6B66] mb-0.5">Batas Bahaya</label>
+          <label className="block text-[#515E59] mb-1">Batas bahaya</label>
           <input
             type="number"
             step="0.5"
             value={bahaya}
             onChange={(e) => setBahaya(e.target.value)}
-            placeholder="Kosong = tidak ada"
-            className="w-full rounded-xl border border-[#D8DFDC] bg-white px-2.5 py-1.5 text-sm text-[#14201C]"
+            placeholder="Kosong = nonaktif"
+            className="w-full h-9 rounded-lg border border-[#14201C]/[0.12] bg-white px-3 font-mono text-sm tabular-nums text-[#14201C]"
           />
         </div>
       </div>
@@ -1657,46 +1664,42 @@ function ThresholdRuleEditorCard({
         <>
           <div className="grid grid-cols-3 gap-2">
             <div>
-              <label className="block text-[#5C6B66] mb-0.5">
-                Durasi Waspada (mnt)
-              </label>
+              <label className="block text-[#515E59] mb-1">Waspada (mnt)</label>
               <input
                 type="number"
                 min={0}
                 value={durWaspada}
                 onChange={(e) => setDurWaspada(e.target.value)}
-                className="w-full rounded-xl border border-[#D8DFDC] bg-white px-2 py-1.5 text-[#14201C]"
+                className="w-full h-9 rounded-lg border border-[#14201C]/[0.12] bg-white px-2.5 font-mono tabular-nums text-[#14201C]"
               />
             </div>
             <div>
-              <label className="block text-[#5C6B66] mb-0.5">
-                Durasi Bahaya (mnt)
-              </label>
+              <label className="block text-[#515E59] mb-1">Bahaya (mnt)</label>
               <input
                 type="number"
                 min={0}
                 value={durBahaya}
                 onChange={(e) => setDurBahaya(e.target.value)}
-                className="w-full rounded-xl border border-[#D8DFDC] bg-white px-2 py-1.5 text-[#14201C]"
+                className="w-full h-9 rounded-lg border border-[#14201C]/[0.12] bg-white px-2.5 font-mono tabular-nums text-[#14201C]"
               />
             </div>
             <div>
-              <label className="block text-[#5C6B66] mb-0.5">
-                Histeresis Mati (mnt)
+              <label className="block text-[#515E59] mb-1">
+                Histeresis (mnt)
               </label>
               <input
                 type="number"
                 min={0}
                 value={histeresis}
                 onChange={(e) => setHisteresis(e.target.value)}
-                className="w-full rounded-xl border border-[#D8DFDC] bg-white px-2 py-1.5 text-[#14201C]"
+                className="w-full h-9 rounded-lg border border-[#14201C]/[0.12] bg-white px-2.5 font-mono tabular-nums text-[#14201C]"
               />
             </div>
           </div>
 
           <div>
-            <div className="text-[#5C6B66] mb-1">
-              Aksi Otomatis Saat Level Bahaya (Q10 &amp; Q11):
+            <div className="text-[#515E59] mb-1.5">
+              Aksi otomatis saat level bahaya
             </div>
             <div className="flex flex-wrap gap-3 text-[#14201C]">
               {(['kipas', 'exhaust'] as const).map((j) => (
@@ -1731,15 +1734,15 @@ function ThresholdRuleEditorCard({
               aktif,
             })
             if (res.ok) {
-              await onSaved(`Ambang ${judul} berhasil diperbarui.`)
+              await onSaved(`Ambang ${judul} diperbarui`)
             } else {
               onError(res.error ?? 'Gagal menyimpan ambang')
             }
           })
         }
-        className="bg-[#1F6F5C] hover:bg-[#18594A] text-white font-semibold px-3.5 py-1.5 rounded-xl text-xs cursor-pointer"
+        className="h-8 bg-[#1F6F5C] hover:bg-[#18594A] text-white font-medium px-3.5 rounded-lg text-xs transition-colors duration-150 cursor-pointer"
       >
-        Simpan Aturan
+        Simpan aturan
       </button>
     </div>
   )

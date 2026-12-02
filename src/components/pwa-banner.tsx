@@ -52,19 +52,18 @@ export function PwaRegisterAndBanner() {
   if (!deferredPrompt && !isIOS) return null
 
   return (
-    <div className="bg-[#14201C] text-white px-4 py-2.5 text-xs sm:text-sm flex items-center justify-between gap-3 border-b border-[#1F6F5C]/30">
-      <div className="flex items-center gap-2.5">
-        <Smartphone className="w-4 h-4 shrink-0 text-[#6FB09B]" />
+    <div className="bg-[#14201C] text-[#EDEDED] px-4 py-2 text-xs flex items-center justify-between gap-3 border-b border-white/[0.08]">
+      <div className="flex items-center gap-2 min-w-0">
+        <Smartphone className="w-4 h-4 shrink-0 text-[#6FB09B]" strokeWidth={1.5} />
         {deferredPrompt ? (
-          <span>
-            Pasang <strong>Web Kasubi</strong> di layar utama HP agar mudah
-            dibuka seperti aplikasi.
+          <span className="truncate">
+            Pasang <strong className="font-medium text-white">Kasubi</strong> di
+            layar utama ponsel untuk akses cepat
           </span>
         ) : (
-          <span>
-            Di iPhone/iPad: ketuk tombol <strong>Bagikan (Share)</strong> lalu
-            pilih <strong>&ldquo;Tambahkan ke Layar Utama&rdquo;</strong> untuk
-            memasang PWA.
+          <span className="truncate">
+            Di iPhone/iPad: ketuk <strong className="font-medium text-white">Bagikan</strong>{' '}
+            lalu pilih <strong className="font-medium text-white">Tambahkan ke Layar Utama</strong>
           </span>
         )}
       </div>
@@ -76,19 +75,19 @@ export function PwaRegisterAndBanner() {
               await deferredPrompt.prompt()
               setDeferredPrompt(null)
             }}
-            className="inline-flex items-center gap-1.5 bg-[#1F6F5C] hover:bg-[#18594A] text-white font-semibold px-3 py-1 rounded-full text-xs transition"
+            className="inline-flex items-center gap-1.5 bg-[#1F6F5C] hover:bg-[#18594A] text-white font-medium h-7 px-3 rounded-md text-xs transition-colors duration-150 cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5" />
-            Pasang PWA
+            <Download className="w-3.5 h-3.5" strokeWidth={1.5} />
+            Pasang
           </button>
         )}
         <button
           type="button"
           onClick={() => setDismissed(true)}
-          aria-label="Tutup"
-          className="p-1 text-[#DDEFE8]/70 hover:text-white"
+          aria-label="Tutup banner pemasangan"
+          className="p-1 text-[#A1A1A6] hover:text-white transition-colors duration-150 cursor-pointer"
         >
-          <X className="w-4 h-4" />
+          <X className="w-4 h-4" strokeWidth={1.5} />
         </button>
       </div>
     </div>

@@ -1,25 +1,25 @@
 import type { Metadata, Viewport } from 'next'
-import { Poppins, JetBrains_Mono } from 'next/font/google'
+import { Instrument_Sans, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 
-const poppins = Poppins({
+const instrumentSans = Instrument_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-poppins',
+  weight: ['400', '500', '600'],
+  variable: '--font-instrument-sans',
   display: 'swap',
 })
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: ['400', '500'],
   variable: '--font-jetbrains-mono',
   display: 'swap',
 })
 
 export const metadata: Metadata = {
-  title: 'Web Kasubi — Dashboard IoT Smart Coop',
+  title: 'Kasubi — Smart Coop IoT',
   description:
-    'Sistem monitoring dan kontrol kandang ayam petelur skala rumah tangga berbasis Internet of Things (IoT) — Tim Kasubi (SAUDAGRO, Sekolah Tani Muda Indonesia, RINOYA UNTAD).',
+    'Pemantauan suhu, kelembaban, kualitas udara, kendali kipas otomatis, dan catatan produksi telur harian untuk kandang ayam petelur rumah tangga di Kota Palu.',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
@@ -41,9 +41,9 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang="id"
-      className={`${poppins.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${instrumentSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans bg-[#F5F7F6] text-[#14201C] selection:bg-[#DDEFE8] selection:text-[#14201C]">
+      <body className="min-h-full flex flex-col font-sans bg-[#F6F7F6] text-[#14201C] selection:bg-[#E6F2EE] selection:text-[#14201C]">
         {children}
       </body>
     </html>

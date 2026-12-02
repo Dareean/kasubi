@@ -58,15 +58,14 @@ async function DashboardInner({
 
   if (semuaKandang.length === 0) {
     return (
-      <div className="min-h-screen bg-[#F5F7F6] flex items-center justify-center p-6">
-        <div className="bg-white rounded-[20px] border border-[#D8DFDC]/80 max-w-md w-full p-6 text-center space-y-3">
-          <h1 className="text-lg font-bold text-[#14201C]">
-            Belum Ada Kandang yang Ditugaskan
+      <div className="min-h-screen bg-[#F6F7F6] flex items-center justify-center p-6">
+        <div className="bg-white rounded-2xl border border-[#14201C]/[0.09] max-w-md w-full p-6 text-center space-y-2">
+          <h1 className="text-lg font-medium text-[#14201C]">
+            Belum ada kandang yang ditugaskan
           </h1>
-          <p className="text-xs sm:text-sm text-[#5C6B66]">
+          <p className="text-sm text-[#515E59] leading-relaxed">
             Akun Anda ({user.email}) sudah aktif, namun belum dihubungkan ke
-            kandang mana pun di tabel <code>coop_members</code>. Silakan hubungi
-            Admin Tim Kasubi.
+            kandang mana pun. Silakan hubungi admin Tim Kasubi.
           </p>
         </div>
       </div>

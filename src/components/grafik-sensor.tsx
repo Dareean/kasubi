@@ -13,7 +13,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
-import { AlertTriangle, BellRing, X } from 'lucide-react'
+import { BellRing, X } from 'lucide-react'
 import { AlertRecord, ParameterPantau, ThresholdRule } from '@/lib/types'
 import { TitikGrafikSensor } from '@/lib/db'
 import { formatJamWita, formatWaktuWita } from '@/lib/waktu'
@@ -55,10 +55,12 @@ export function GrafikSensorHistoris({
 
   const satuan =
     parameterAktif === 'suhu'
-      ? '°C'
+      ? ' °C'
       : parameterAktif === 'kelembaban'
-        ? '%'
-        : ' (MQ)'
+        ? ' %'
+        : ' MQ'
+
+  const desimalAmbang = parameterAktif === 'gas' ? 0 : 1
 
   const dataGrafik = useMemo(() => {
     return titik.map((t) => {
@@ -93,7 +95,6 @@ export function GrafikSensorHistoris({
     })
   }, [titik, rentang, zonaWaktu, parameterAktif])
 
-  // Pasangkan alarm pada rentang ini ke titik terdekat di grafik agar bisa diklik (Modul B)
   const titikAlarm = useMemo(() => {
     if (dataGrafik.length === 0) return []
     const relevan = alarms.filter(
@@ -125,60 +126,54 @@ export function GrafikSensorHistoris({
 
   const judulParameter =
     parameterAktif === 'suhu'
-      ? 'Grafik Suhu (°C) & DS18B20'
+      ? 'Grafik suhu & DS18B20'
       : parameterAktif === 'kelembaban'
-        ? 'Grafik Kelembaban Udara (%)'
+        ? 'Grafik kelembaban udara'
         : tampilkanGasMentah
-          ? 'Grafik Kualitas Udara / Gas (MQ)'
-          : 'Grafik Kualitas Udara'
+          ? 'Grafik kualitas udara / gas (MQ)'
+          : 'Grafik kualitas udara'
 
   const subjudulRentang =
     rentang === 'hari_ini'
-      ? '24 Jam (WITA)'
+      ? '24 jam (WITA)'
       : rentang === '7_hari'
-        ? '7 Hari Terakhir'
-        : 'Ringkasan Per Jam (30 Hari)'
+        ? '7 hari terakhir'
+        : 'Ringkasan per jam (30 hari)'
 
   return (
-    <div className="bg-white rounded-[20px] p-5 space-y-4 flex flex-col justify-between h-full">
+    <div className="bg-white rounded-2xl border border-[#14201C]/[0.08] p-5 space-y-4 flex flex-col justify-between h-full">
       <div className="space-y-3">
-        {/* Heading baris atas sesuai kartu #80 FigCraft */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h3 className="text-[17px] font-semibold text-[#14201C] leading-snug">
-              {judulParameter} —{' '}
-              {rentang === 'hari_ini'
-                ? '24 Jam'
-                : rentang === '7_hari'
-                  ? '7 Hari'
-                  : '30 Hari'}
+        {/* Heading & rentang waktu */}
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <div className="space-y-0.5">
+            <h3 className="text-base font-medium text-[#14201C] leading-snug">
+              {judulParameter}
             </h3>
-            <p className="text-[13px] text-[#5C6B66]">
+            <p className="font-mono text-xs tabular-nums text-[#6F7C77]">
               {subjudulRentang}
               {batasWaspada !== null &&
-                ` • Waspada ${formatAngka(batasWaspada, parameterAktif === 'gas' ? 0 : 1)}${satuan}`}
+                ` · Waspada ${formatAngka(batasWaspada, desimalAmbang)}${satuan}`}
               {batasBahaya !== null &&
-                ` / Bahaya ${formatAngka(batasBahaya, parameterAktif === 'gas' ? 0 : 1)}${satuan}`}
+                ` · Bahaya ${formatAngka(batasBahaya, desimalAmbang)}${satuan}`}
             </p>
           </div>
 
-          {/* Pilihan Rentang Waktu (Modul B) */}
-          <div className="inline-flex rounded-xl bg-[#F5F7F6] p-1 self-start shrink-0">
+          <div className="inline-flex rounded-lg bg-[#F6F7F6] border border-[#14201C]/[0.07] p-1 self-start shrink-0">
             {(
               [
-                { id: 'hari_ini', label: 'Hari Ini' },
-                { id: '7_hari', label: '7 Hari' },
-                { id: '30_hari', label: '30 Hari' },
+                { id: 'hari_ini', label: 'Hari ini' },
+                { id: '7_hari', label: '7 hari' },
+                { id: '30_hari', label: '30 hari' },
               ] as const
             ).map((r) => (
               <button
                 key={r.id}
                 type="button"
                 onClick={() => onUbahRentang(r.id)}
-                className={`px-3 py-1 rounded-lg text-xs font-medium transition cursor-pointer ${
+                className={`h-7 px-3 rounded-md text-xs font-medium transition-colors duration-150 cursor-pointer ${
                   rentang === r.id
-                    ? 'bg-white text-[#1F6F5C] shadow-xs font-semibold'
-                    : 'text-[#5C6B66] hover:text-[#14201C]'
+                    ? 'bg-white text-[#14201C] shadow-[0_1px_2px_rgba(20,32,28,0.06)]'
+                    : 'text-[#515E59] hover:text-[#14201C]'
                 }`}
               >
                 {r.label}
@@ -187,22 +182,22 @@ export function GrafikSensorHistoris({
           </div>
         </div>
 
-        {/* Pilihan Parameter */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D8DFDC]/60 pb-3">
-          <div className="flex flex-wrap gap-1.5">
+        {/* Pilihan parameter & legenda */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#14201C]/[0.07] pb-3">
+          <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => {
                 setParameterAktif('suhu')
                 setAlarmTerpilih(null)
               }}
-              className={`px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer ${
+              className={`h-8 px-3 rounded-lg text-xs font-medium transition-colors duration-150 cursor-pointer ${
                 parameterAktif === 'suhu'
-                  ? 'bg-[#DDEFE8] text-[#1F6F5C] font-semibold'
-                  : 'bg-[#F5F7F6] text-[#5C6B66] hover:text-[#14201C]'
+                  ? 'bg-[#E6F2EE] text-[#1F6F5C]'
+                  : 'bg-[#F6F7F6] text-[#515E59] hover:text-[#14201C]'
               }`}
             >
-              Suhu Udara (°C)
+              Suhu udara (°C)
             </button>
             <button
               type="button"
@@ -210,10 +205,10 @@ export function GrafikSensorHistoris({
                 setParameterAktif('kelembaban')
                 setAlarmTerpilih(null)
               }}
-              className={`px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer ${
+              className={`h-8 px-3 rounded-lg text-xs font-medium transition-colors duration-150 cursor-pointer ${
                 parameterAktif === 'kelembaban'
-                  ? 'bg-[#DDEFE8] text-[#1F6F5C] font-semibold'
-                  : 'bg-[#F5F7F6] text-[#5C6B66] hover:text-[#14201C]'
+                  ? 'bg-[#E6F2EE] text-[#1F6F5C]'
+                  : 'bg-[#F6F7F6] text-[#515E59] hover:text-[#14201C]'
               }`}
             >
               Kelembaban (%)
@@ -224,17 +219,17 @@ export function GrafikSensorHistoris({
                 setParameterAktif('gas')
                 setAlarmTerpilih(null)
               }}
-              className={`px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer ${
+              className={`h-8 px-3 rounded-lg text-xs font-medium transition-colors duration-150 cursor-pointer ${
                 parameterAktif === 'gas'
-                  ? 'bg-[#DDEFE8] text-[#1F6F5C] font-semibold'
-                  : 'bg-[#F5F7F6] text-[#5C6B66] hover:text-[#14201C]'
+                  ? 'bg-[#E6F2EE] text-[#1F6F5C]'
+                  : 'bg-[#F6F7F6] text-[#515E59] hover:text-[#14201C]'
               }`}
             >
-              Kualitas Udara {tampilkanGasMentah ? '(MQ)' : ''}
+              Kualitas udara{tampilkanGasMentah ? ' (MQ)' : ''}
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#5C6B66]">
+          <div className="flex flex-wrap items-center gap-3 text-xs text-[#6F7C77]">
             <span className="inline-flex items-center gap-1.5">
               <span className="w-3 h-0.5 bg-[#1F6F5C] inline-block rounded" />
               Utama
@@ -246,43 +241,48 @@ export function GrafikSensorHistoris({
               </span>
             )}
             {batasWaspada !== null && (
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-0.5 bg-[#E59824] inline-block" />
-                Waspada ({formatAngka(batasWaspada, parameterAktif === 'gas' ? 0 : 1)})
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] tabular-nums">
+                <span className="w-2.5 h-0.5 bg-[#D97706] inline-block" />
+                Waspada {formatAngka(batasWaspada, desimalAmbang)}
               </span>
             )}
             {batasBahaya !== null && (
-              <span className="inline-flex items-center gap-1.5">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] tabular-nums">
                 <span className="w-2.5 h-0.5 bg-[#DC2626] inline-block" />
-                Bahaya ({formatAngka(batasBahaya, parameterAktif === 'gas' ? 0 : 1)})
+                Bahaya {formatAngka(batasBahaya, desimalAmbang)}
               </span>
             )}
           </div>
         </div>
       </div>
 
-      {/* Kanvas Grafik Recharts Area + Kurva sesuai Plot #84 FigCraft */}
-      <div className="h-56 sm:h-64 w-full">
+      {/* Kanvas grafik Recharts */}
+      <div className="h-64 sm:h-72 w-full">
         {dataGrafik.length === 0 ? (
-          <div className="h-full flex items-center justify-center text-sm text-[#5C6B66] bg-[#F5F7F6] rounded-xl">
-            Belum ada bacaan sensor pada rentang waktu ini.
+          <div className="h-full flex flex-col items-center justify-center gap-1 text-center bg-[#F6F7F6] border border-[#14201C]/[0.06] rounded-xl px-4">
+            <div className="text-sm font-medium text-[#14201C]">
+              Belum ada bacaan sensor pada rentang ini
+            </div>
+            <div className="text-xs text-[#6F7C77]">
+              Pilih rentang 7 hari atau 30 hari untuk melihat riwayat sebelumnya
+            </div>
           </div>
         ) : (
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart
               data={dataGrafik}
-              margin={{ top: 10, right: 12, left: -14, bottom: 2 }}
+              margin={{ top: 12, right: 12, left: -12, bottom: 4 }}
             >
               <defs>
                 <linearGradient id="kasubiAreaFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#1F6F5C" stopOpacity={0.18} />
-                  <stop offset="100%" stopColor="#1F6F5C" stopOpacity={0.02} />
+                  <stop offset="0%" stopColor="#1F6F5C" stopOpacity={0.14} />
+                  <stop offset="100%" stopColor="#1F6F5C" stopOpacity={0.01} />
                 </linearGradient>
               </defs>
               <CartesianGrid
                 vertical={false}
-                stroke="#D8DFDC"
-                strokeOpacity={0.75}
+                stroke="#14201C"
+                strokeOpacity={0.07}
               />
               <XAxis
                 dataKey="waktu"
@@ -290,16 +290,24 @@ export function GrafikSensorHistoris({
                   const pt = dataGrafik.find((x) => x.waktu === val)
                   return pt?.labelWaktu ?? ''
                 }}
-                minTickGap={28}
-                axisLine={{ stroke: '#5C6B66', strokeOpacity: 0.4 }}
+                minTickGap={32}
+                axisLine={{ stroke: '#14201C', strokeOpacity: 0.12 }}
                 tickLine={false}
-                tick={{ fontSize: 11, fill: '#5C6B66' }}
+                tick={{
+                  fontSize: 11,
+                  fill: '#6F7C77',
+                  fontFamily: 'var(--font-jetbrains-mono), monospace',
+                }}
               />
               <YAxis
                 axisLine={false}
                 tickLine={false}
-                tick={{ fontSize: 11, fill: '#5C6B66' }}
-                width={44}
+                tick={{
+                  fontSize: 11,
+                  fill: '#6F7C77',
+                  fontFamily: 'var(--font-jetbrains-mono), monospace',
+                }}
+                width={46}
                 unit={
                   parameterAktif === 'suhu'
                     ? '°'
@@ -313,9 +321,8 @@ export function GrafikSensorHistoris({
                 formatter={(value: unknown, name: unknown) => {
                   const num = Number(value)
                   if (Number.isNaN(num)) return ['—', String(name ?? 'Nilai')]
-                  const des = parameterAktif === 'gas' ? 0 : 1
                   return [
-                    `${formatAngka(num, des)}${satuan}`,
+                    `${formatAngka(num, desimalAmbang)}${satuan}`,
                     String(name ?? 'Bacaan'),
                   ]
                 }}
@@ -323,19 +330,20 @@ export function GrafikSensorHistoris({
                   formatWaktuWita(String(label), zonaWaktu)
                 }
                 contentStyle={{
-                  borderRadius: '14px',
-                  borderColor: '#D8DFDC',
+                  borderRadius: '10px',
+                  borderColor: 'rgba(20, 32, 28, 0.12)',
                   fontSize: '12px',
                   color: '#14201C',
+                  boxShadow: '0 4px 16px rgba(20, 32, 28, 0.08)',
                 }}
               />
 
               {batasWaspada !== null && (
                 <ReferenceLine
                   y={batasWaspada}
-                  stroke="#E59824"
+                  stroke="#D97706"
                   strokeDasharray="4 4"
-                  strokeWidth={1.5}
+                  strokeWidth={1.25}
                 />
               )}
 
@@ -344,7 +352,7 @@ export function GrafikSensorHistoris({
                   y={batasBahaya}
                   stroke="#DC2626"
                   strokeDasharray="4 4"
-                  strokeWidth={1.5}
+                  strokeWidth={1.25}
                 />
               )}
 
@@ -353,18 +361,18 @@ export function GrafikSensorHistoris({
                 dataKey="nilaiUtama"
                 name={
                   parameterAktif === 'suhu'
-                    ? 'Suhu Udara'
+                    ? 'Suhu udara'
                     : parameterAktif === 'kelembaban'
                       ? 'Kelembaban'
                       : tampilkanGasMentah
-                        ? 'Gas / Kualitas Udara'
-                        : 'Kualitas Udara'
+                        ? 'Gas / Kualitas udara'
+                        : 'Kualitas udara'
                 }
                 stroke="#1F6F5C"
-                strokeWidth={2.5}
+                strokeWidth={2}
                 fill="url(#kasubiAreaFill)"
                 dot={false}
-                activeDot={{ r: 5, fill: '#1F6F5C' }}
+                activeDot={{ r: 4, fill: '#1F6F5C', stroke: '#FFFFFF', strokeWidth: 2 }}
               />
 
               {parameterAktif === 'suhu' && (
@@ -373,8 +381,8 @@ export function GrafikSensorHistoris({
                   dataKey="suhu_tanah"
                   name="Suhu DS18B20"
                   stroke="#6FB09B"
-                  strokeWidth={2}
-                  strokeDasharray="6 6"
+                  strokeWidth={1.75}
+                  strokeDasharray="5 5"
                   dot={false}
                 />
               )}
@@ -384,8 +392,8 @@ export function GrafikSensorHistoris({
                   key={ta.alarm.id}
                   x={ta.waktu}
                   y={ta.nilai}
-                  r={6}
-                  fill={ta.alarm.level === 'bahaya' ? '#DC2626' : '#E59824'}
+                  r={5}
+                  fill={ta.alarm.level === 'bahaya' ? '#DC2626' : '#D97706'}
                   stroke="#FFFFFF"
                   strokeWidth={2}
                   onClick={() => setAlarmTerpilih(ta.alarm)}
@@ -397,12 +405,12 @@ export function GrafikSensorHistoris({
         )}
       </div>
 
-      {/* Daftar Titik Kejadian Alarm pada Rentang Ini (Modul B) */}
+      {/* Daftar titik kejadian alarm */}
       {alarms.length > 0 && (
-        <div className="pt-3 border-t border-[#D8DFDC]/60 space-y-2">
-          <div className="text-xs font-semibold text-[#5C6B66] flex items-center gap-1.5">
-            <BellRing className="w-3.5 h-3.5 text-[#E59824]" />
-            Titik Kejadian Alarm pada Rentang Ini (ketuk untuk lihat detail):
+        <div className="pt-3 border-t border-[#14201C]/[0.07] space-y-2">
+          <div className="text-xs text-[#6F7C77] flex items-center gap-1.5">
+            <BellRing className="w-3.5 h-3.5 text-[#6F7C77]" strokeWidth={1.5} />
+            <span>Kejadian alarm pada rentang ini</span>
           </div>
           <div className="flex flex-wrap gap-2">
             {alarms.map((al) => {
@@ -412,20 +420,30 @@ export function GrafikSensorHistoris({
                   key={al.id}
                   type="button"
                   onClick={() => setAlarmTerpilih(aktif ? null : al)}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium transition cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 h-7 px-2.5 rounded-md text-xs font-medium transition-colors duration-150 cursor-pointer ${
                     al.level === 'bahaya'
                       ? aktif
                         ? 'bg-[#B91C1C] text-white'
-                        : 'bg-[#FBE9E4] text-[#B91C1C] hover:bg-[#F7D7CE]'
+                        : 'bg-[#FCECE8] text-[#B91C1C] hover:bg-[#F8DDD6]'
                       : aktif
-                        ? 'bg-[#92400E] text-white'
-                        : 'bg-[#FEF3C7] text-[#92400E] hover:bg-[#FDE68A]'
+                        ? 'bg-[#A16207] text-white'
+                        : 'bg-[#FEF7E6] text-[#A16207] hover:bg-[#FDECC8]'
                   }`}
                 >
-                  <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                  <span className="uppercase font-semibold">{al.level}</span>
-                  <span>• {al.parameter}</span>
-                  <span>• {formatJamWita(al.dibuat_pada, zonaWaktu)}</span>
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${
+                      aktif
+                        ? 'bg-white'
+                        : al.level === 'bahaya'
+                          ? 'bg-[#B91C1C]'
+                          : 'bg-[#D97706]'
+                    }`}
+                  />
+                  <span>{al.level === 'bahaya' ? 'Bahaya' : 'Waspada'}</span>
+                  <span>· {al.parameter}</span>
+                  <span className="font-mono text-[11px] tabular-nums">
+                    {formatJamWita(al.dibuat_pada, zonaWaktu)}
+                  </span>
                 </button>
               )
             })}
@@ -434,36 +452,35 @@ export function GrafikSensorHistoris({
       )}
 
       {alarmTerpilih && (
-        <div className="rounded-2xl bg-[#14201C] text-white p-4 text-xs sm:text-sm space-y-2 relative">
+        <div className="rounded-xl bg-[#14201C] text-[#EDEDED] p-4 text-xs space-y-2.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-semibold text-[#6FB09B]">
-              Detail Kejadian Alarm (
-              {formatWaktuWita(alarmTerpilih.dibuat_pada, zonaWaktu)})
+            <span className="font-medium text-[#6FB09B] font-mono tabular-nums">
+              Detail alarm · {formatWaktuWita(alarmTerpilih.dibuat_pada, zonaWaktu)}
             </span>
             <button
               type="button"
               onClick={() => setAlarmTerpilih(null)}
-              className="p-1 text-[#DDEFE8]/70 hover:text-white cursor-pointer"
+              className="p-1 text-[#A1A1A6] hover:text-white transition-colors duration-150 cursor-pointer"
               aria-label="Tutup detail alarm"
             >
-              <X className="w-4 h-4" />
+              <X className="w-4 h-4" strokeWidth={1.5} />
             </button>
           </div>
-          <pre className="whitespace-pre-wrap font-mono text-xs bg-black/30 p-3 rounded-xl border border-white/10 text-[#DDEFE8]">
+          <pre className="whitespace-pre-wrap font-mono text-xs bg-black/30 p-3 rounded-lg border border-white/[0.08] text-[#EDEDED]">
             {alarmTerpilih.pesan}
           </pre>
-          <div className="flex flex-wrap gap-4 text-xs text-[#DDEFE8]/80">
+          <div className="flex flex-wrap gap-4 text-xs text-[#A1A1A6]">
             <span>
-              Status Telegram:{' '}
-              <strong className="text-white">
+              Telegram:{' '}
+              <strong className="font-medium text-white">
                 {alarmTerpilih.telegram_terkirim
                   ? 'Terkirim'
-                  : 'Tercatat di Dashboard (Token Bot belum aktif)'}
+                  : 'Tercatat di dashboard'}
               </strong>
             </span>
             <span>
               Selesai:{' '}
-              <strong className="text-white">
+              <strong className="font-medium font-mono tabular-nums text-white">
                 {alarmTerpilih.selesai_pada
                   ? formatWaktuWita(alarmTerpilih.selesai_pada, zonaWaktu)
                   : 'Masih berlangsung'}

@@ -30,8 +30,8 @@ export function FormPendaftaranWorkshop({
 
   if (!ws) {
     return (
-      <div className="rounded-[20px] bg-white border border-[#D8DFDC]/80 p-6 text-center text-sm text-[#5C6B66]">
-        Jadwal workshop berikutnya sedang disiapkan oleh Tim Kasubi.
+      <div className="rounded-2xl bg-white border border-[#14201C]/[0.08] p-6 text-center text-sm text-[#515E59]">
+        Jadwal workshop berikutnya sedang disiapkan oleh Tim Kasubi
       </div>
     )
   }
@@ -41,12 +41,16 @@ export function FormPendaftaranWorkshop({
     ws.status !== 'buka' ||
     (ws.kuota !== null && terdaftarSekarang >= ws.kuota)
 
+  const lokasiTampil = (ws.lokasi ?? 'Kota Palu')
+    .replace(/^\[Placeholder Lokasi\s*[—-]\s*/i, '')
+    .replace(/\]$/, '')
+
   return (
-    <div className="bg-white rounded-[20px] border border-[#D8DFDC]/70 p-5 sm:p-6 space-y-5">
+    <div className="bg-white rounded-2xl border border-[#14201C]/[0.08] p-6 space-y-6">
       {workshops.length > 1 && (
         <div>
-          <label className="block text-xs font-semibold text-[#14201C] mb-1.5">
-            Pilih Jadwal Workshop:
+          <label className="block text-xs font-medium text-[#14201C] mb-2">
+            Pilih jadwal workshop
           </label>
           <select
             value={ws.id}
@@ -55,7 +59,7 @@ export function FormPendaftaranWorkshop({
               setPesanSukses(null)
               setPesanError(null)
             }}
-            className="w-full rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] px-3.5 py-2.5 text-sm font-medium text-[#14201C]"
+            className="w-full h-10 rounded-lg border border-[#14201C]/[0.12] bg-[#F7F6F2] px-3 text-sm text-[#14201C] focus:bg-white focus:border-[#1F6F5C] focus:outline-none focus:ring-2 focus:ring-[#1F6F5C]/20 transition-colors duration-150"
           >
             {workshops.map((w) => (
               <option key={w.id} value={w.id}>
@@ -66,83 +70,94 @@ export function FormPendaftaranWorkshop({
         </div>
       )}
 
-      <div className="space-y-3 border-b border-[#D8DFDC]/60 pb-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#DDEFE8] text-[#1F6F5C]">
-            Modul G • Tanpa Buat Akun
+      <div className="space-y-4 border-b border-[#14201C]/[0.08] pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span className="text-[#6F7C77]">
+            Pendaftaran terbuka · Tanpa akun
           </span>
           <span
-            className={`text-xs font-semibold px-3 py-1 rounded-full ${
+            className={`inline-flex items-center gap-1.5 font-mono tabular-nums px-2 py-0.5 rounded-md ${
               kuotaPenuh
-                ? 'bg-[#FBE9E4] text-[#B91C1C]'
-                : 'bg-[#DDEFE8] text-[#1F6F5C]'
+                ? 'bg-[#FCECE8] text-[#B91C1C]'
+                : 'bg-[#E6F2EE] text-[#1F6F5C]'
             }`}
           >
+            <span
+              className={`w-1.5 h-1.5 rounded-full ${
+                kuotaPenuh ? 'bg-[#B91C1C]' : 'bg-[#1F6F5C]'
+              }`}
+            />
             {kuotaPenuh
-              ? 'Pendaftaran Penuh / Ditutup'
-              : `Kuota Tersedia: ${terdaftarSekarang} / ${ws.kuota ?? 15} peserta`}
+              ? 'Kuota penuh'
+              : `Terdaftar ${terdaftarSekarang} / ${ws.kuota ?? 15}`}
           </span>
         </div>
 
-        <h3 className="text-lg sm:text-xl font-bold text-[#14201C] leading-snug">
+        <h3 className="text-xl font-medium text-[#14201C] leading-snug">
           {ws.judul}
         </h3>
         {ws.deskripsi && (
-          <p className="text-xs sm:text-sm text-[#5C6B66] leading-relaxed">
+          <p className="text-sm text-[#515E59] leading-relaxed">
             {ws.deskripsi}
           </p>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-xs text-[#14201C]">
-          <div className="flex items-center gap-2 bg-[#F5F7F6] rounded-xl px-3 py-2.5">
-            <Calendar className="w-4 h-4 text-[#1F6F5C] shrink-0" />
-            <span>
-              <strong className="font-semibold">Waktu:</strong>{' '}
-              <span className="text-[#5C6B66]">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-xs">
+          <div className="flex items-start gap-2.5 bg-[#F7F6F2] rounded-xl p-3">
+            <Calendar
+              className="w-4 h-4 text-[#6F7C77] shrink-0 mt-0.5"
+              strokeWidth={1.5}
+            />
+            <div className="space-y-0.5">
+              <div className="text-[#6F7C77]">Waktu</div>
+              <div className="font-mono tabular-nums text-[#14201C]">
                 {formatWaktuWita(ws.jadwal_mulai)}
-              </span>
-            </span>
+              </div>
+            </div>
           </div>
-          <div className="flex items-center gap-2 bg-[#F5F7F6] rounded-xl px-3 py-2.5">
-            <MapPin className="w-4 h-4 text-[#1F6F5C] shrink-0" />
-            <span>
-              <strong className="font-semibold">Lokasi:</strong>{' '}
-              <span className="text-[#5C6B66]">
-                {ws.lokasi ?? 'Kota Palu'}
-              </span>
-            </span>
+          <div className="flex items-start gap-2.5 bg-[#F7F6F2] rounded-xl p-3">
+            <MapPin
+              className="w-4 h-4 text-[#6F7C77] shrink-0 mt-0.5"
+              strokeWidth={1.5}
+            />
+            <div className="space-y-0.5">
+              <div className="text-[#6F7C77]">Lokasi</div>
+              <div className="text-[#14201C]">{lokasiTampil}</div>
+            </div>
           </div>
-          <div className="flex items-center gap-2 bg-[#F5F7F6] rounded-xl px-3 py-2.5">
-            <Users className="w-4 h-4 text-[#1F6F5C] shrink-0" />
-            <span>
-              <strong className="font-semibold">Kuota:</strong>{' '}
-              <span className="text-[#5C6B66]">
+          <div className="flex items-start gap-2.5 bg-[#F7F6F2] rounded-xl p-3">
+            <Users
+              className="w-4 h-4 text-[#6F7C77] shrink-0 mt-0.5"
+              strokeWidth={1.5}
+            />
+            <div className="space-y-0.5">
+              <div className="text-[#6F7C77]">Kuota</div>
+              <div className="font-mono tabular-nums text-[#14201C]">
                 {ws.kuota ?? 15} peserta (Gratis)
-              </span>
-            </span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
       {pesanSukses ? (
-        <div className="rounded-2xl bg-[#DDEFE8] border border-[#6FB09B] p-5 space-y-2 text-[#14201C]">
-          <div className="flex items-center gap-2 font-bold text-base text-[#1F6F5C]">
-            <CheckCircle2 className="w-5 h-5 text-[#1F6F5C]" />
-            Pendaftaran Berhasil Dikirim!
+        <div className="rounded-xl bg-[#E6F2EE] border border-[#1F6F5C]/25 p-5 space-y-2 text-[#14201C]">
+          <div className="flex items-center gap-2 font-medium text-base text-[#1F6F5C]">
+            <CheckCircle2 className="w-4 h-4 text-[#1F6F5C]" strokeWidth={1.5} />
+            Pendaftaran berhasil dikirim
           </div>
-          <p className="text-xs sm:text-sm leading-relaxed text-[#14201C]">
+          <p className="text-sm leading-relaxed text-[#14201C]">
             {pesanSukses}
           </p>
         </div>
       ) : kuotaPenuh ? (
-        <div className="rounded-2xl bg-[#FEF3C7] border border-[#F59E0B]/40 p-5 text-center space-y-1">
-          <div className="font-bold text-sm text-[#92400E]">
-            Pendaftaran Peserta Workshop Sudah Penuh
+        <div className="rounded-xl bg-[#FEF7E6] border border-[#D97706]/30 p-5 space-y-1">
+          <div className="font-medium text-sm text-[#A16207]">
+            Kuota peserta workshop sudah terpenuhi
           </div>
-          <p className="text-xs text-[#92400E]/90">
-            Kuota {ws.kuota ?? 15} peserta untuk sesi ini telah terpenuhi.
-            Silakan hubungi kontak Tim Kasubi di samping bila ingin masuk daftar
-            tunggu sesi berikutnya.
+          <p className="text-xs text-[#515E59] leading-relaxed">
+            Kuota {ws.kuota ?? 15} peserta untuk sesi ini telah terisi.
+            Informasi sesi berikutnya akan diumumkan oleh Tim Kasubi.
           </p>
         </div>
       ) : (
@@ -171,7 +186,7 @@ export function FormPendaftaranWorkshop({
               const json = await res.json()
               if (!res.ok || !json.ok) {
                 setPesanError(
-                  json.error ?? 'Gagal mengirim formulir pendaftaran.'
+                  json.error ?? 'Gagal mengirim formulir pendaftaran'
                 )
                 return
               }
@@ -181,15 +196,15 @@ export function FormPendaftaranWorkshop({
               setSedangKirim(false)
             }
           }}
-          className="space-y-3.5"
+          className="space-y-4"
         >
           {pesanError && (
-            <div className="rounded-xl bg-[#FBE9E4] border border-[#B91C1C]/30 px-3.5 py-2.5 text-xs font-semibold text-[#B91C1C]">
+            <div className="rounded-lg bg-[#FCECE8] border border-[#B91C1C]/25 px-4 py-3 text-xs font-medium text-[#B91C1C]">
               {pesanError}
             </div>
           )}
 
-          {/* Field Honeypot Tersembunyi untuk Anti-Spam (Modul G) */}
+          {/* Field honeypot anti-spam */}
           <div className="hidden" aria-hidden="true">
             <label>
               Jangan diisi bila Anda manusia:
@@ -203,75 +218,75 @@ export function FormPendaftaranWorkshop({
             </label>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-[#14201C] mb-1">
-                Nama Lengkap Peserta *
+              <label className="block text-xs font-medium text-[#14201C] mb-1.5">
+                Nama lengkap peserta
               </label>
               <input
                 type="text"
                 required
-                placeholder="Contoh: Ibu Rahmawati"
+                placeholder="Ibu Rahmawati"
                 value={nama}
                 onChange={(e) => setNama(e.target.value)}
-                className="w-full rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] focus:bg-white focus:border-[#1F6F5C] outline-none px-3.5 py-2.5 text-sm text-[#14201C] placeholder:text-[#5C6B66]"
+                className="w-full h-10 rounded-lg border border-[#14201C]/[0.12] bg-[#F7F6F2] focus:bg-white focus:border-[#1F6F5C] focus:outline-none focus:ring-2 focus:ring-[#1F6F5C]/20 px-3 text-sm text-[#14201C] placeholder:text-[#6F7C77] transition-colors duration-150"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#14201C] mb-1">
-                Nomor WhatsApp Aktif *
+              <label className="block text-xs font-medium text-[#14201C] mb-1.5">
+                Nomor WhatsApp aktif
               </label>
               <input
                 type="tel"
                 inputMode="tel"
                 required
-                placeholder="Contoh: 081245678901"
+                placeholder="081245678901"
                 value={kontakWa}
                 onChange={(e) => setKontakWa(e.target.value)}
-                className="w-full rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] focus:bg-white focus:border-[#1F6F5C] outline-none px-3.5 py-2.5 text-sm text-[#14201C] placeholder:text-[#5C6B66]"
+                className="w-full h-10 rounded-lg border border-[#14201C]/[0.12] bg-[#F7F6F2] focus:bg-white focus:border-[#1F6F5C] focus:outline-none focus:ring-2 focus:ring-[#1F6F5C]/20 px-3 font-mono text-sm tabular-nums text-[#14201C] placeholder:font-sans placeholder:text-[#6F7C77] transition-colors duration-150"
               />
-              <span className="block text-[11px] text-[#5C6B66] mt-1">
-                Nomor WhatsApp bersifat rahasia (hanya untuk konfirmasi acara).
+              <span className="block text-[11px] text-[#6F7C77] mt-1">
+                Hanya digunakan panitia untuk konfirmasi kehadiran
               </span>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-[#14201C] mb-1">
-                Desa / Kelurahan / Instansi Asal
+              <label className="block text-xs font-medium text-[#14201C] mb-1.5">
+                Kelurahan atau instansi asal
               </label>
               <input
                 type="text"
-                placeholder="Contoh: Kel. Tondo, Kota Palu"
+                placeholder="Kel. Tondo, Kota Palu"
                 value={asal}
                 onChange={(e) => setAsal(e.target.value)}
-                className="w-full rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] focus:bg-white focus:border-[#1F6F5C] outline-none px-3.5 py-2.5 text-sm text-[#14201C] placeholder:text-[#5C6B66]"
+                className="w-full h-10 rounded-lg border border-[#14201C]/[0.12] bg-[#F7F6F2] focus:bg-white focus:border-[#1F6F5C] focus:outline-none focus:ring-2 focus:ring-[#1F6F5C]/20 px-3 text-sm text-[#14201C] placeholder:text-[#6F7C77] transition-colors duration-150"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#14201C] mb-1">
-                Sudah Memelihara Ayam?
+              <label className="block text-xs font-medium text-[#14201C] mb-1.5">
+                Pengalaman beternak ayam
               </label>
               <div className="flex gap-2">
                 <select
                   value={sudahBeternak}
                   onChange={(e) => setSudahBeternak(e.target.value)}
-                  className="flex-1 rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] focus:bg-white focus:border-[#1F6F5C] outline-none px-3 py-2.5 text-sm text-[#14201C]"
+                  className="flex-1 h-10 rounded-lg border border-[#14201C]/[0.12] bg-[#F7F6F2] focus:bg-white focus:border-[#1F6F5C] focus:outline-none focus:ring-2 focus:ring-[#1F6F5C]/20 px-3 text-sm text-[#14201C] transition-colors duration-150"
                 >
-                  <option value="belum">Belum (Peternak Pemula)</option>
-                  <option value="sudah">Sudah Beternak</option>
+                  <option value="belum">Belum (pemula)</option>
+                  <option value="sudah">Sudah beternak</option>
                 </select>
                 {sudahBeternak === 'sudah' && (
                   <input
                     type="number"
                     min={1}
-                    placeholder="Jml ekor"
+                    placeholder="Ekor"
                     value={jumlahAyam}
                     onChange={(e) => setJumlahAyam(e.target.value)}
-                    className="w-24 rounded-xl border border-[#D8DFDC] bg-[#F5F7F6] focus:bg-white focus:border-[#1F6F5C] outline-none px-3 py-2.5 text-sm text-[#14201C]"
+                    className="w-24 h-10 rounded-lg border border-[#14201C]/[0.12] bg-[#F7F6F2] focus:bg-white focus:border-[#1F6F5C] focus:outline-none focus:ring-2 focus:ring-[#1F6F5C]/20 px-3 font-mono text-sm tabular-nums text-[#14201C]"
                   />
                 )}
               </div>
@@ -281,28 +296,25 @@ export function FormPendaftaranWorkshop({
           <button
             type="submit"
             disabled={sedangKirim}
-            className="w-full bg-[#1F6F5C] hover:bg-[#18594A] text-white font-semibold px-6 py-3 rounded-xl text-sm transition disabled:opacity-50 cursor-pointer"
+            className="w-full h-11 bg-[#1F6F5C] hover:bg-[#18594A] text-white font-medium px-5 rounded-lg text-sm transition-colors duration-150 active:scale-[0.98] disabled:opacity-50 cursor-pointer"
           >
             {sedangKirim
-              ? 'Mengirim pendaftaran...'
-              : 'Kirim Pendaftaran Workshop Gratis'}
+              ? 'Mengirim pendaftaran'
+              : 'Kirim pendaftaran workshop gratis'}
           </button>
         </form>
       )}
 
-      {/* Kotak Spesifikasi Prototipe Kandang Kasubi (sesuai Frame 237 FigCraft) */}
-      <div className="rounded-2xl bg-[#DDEFE8] p-4 space-y-1.5 text-xs">
-        <div className="font-bold text-[#14201C]">
-          Spesifikasi Prototipe Kandang Kasubi (Kota Palu)
+      {/* Spesifikasi prototipe kandang */}
+      <div className="rounded-xl bg-[#F7F6F2] border border-[#14201C]/[0.06] p-4 space-y-1 text-xs">
+        <div className="font-medium text-[#14201C]">
+          Spesifikasi prototipe kandang Kasubi (Kota Palu)
         </div>
-        <div className="text-[#1F6F5C] font-medium">
-          • Dimensi 2 × 2 × 4 m • 6 Ekor Uji (Kapasitas Fisik 12 Ekor)
+        <div className="font-mono tabular-nums text-[#1F6F5C]">
+          Dimensi 2 × 2 × 4 m · 6 ekor uji (kapasitas fisik 12 ekor)
         </div>
-        <div className="text-[#5C6B66]">
-          • Listrik PLN DC 12V + Aki Cadangan • Buffer Memori Offline ESP32
-        </div>
-        <div className="text-[#5C6B66]">
-          • Berbeda dari Web Saudagro (Pasar) — Fokus Operasional &amp; Telemetri IoT
+        <div className="text-[#515E59]">
+          Listrik PLN DC 12V + aki cadangan · Penyimpanan offline pada ESP32
         </div>
       </div>
     </div>
